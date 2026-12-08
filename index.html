@@ -5328,7 +5328,33 @@ var SL_KEY = "wria14_shortlist", shortlist = {}, slOnly = false;
 try { JSON.parse(localStorage.getItem(SL_KEY) || "[]").forEach(function(id){ shortlist[String(id)] = true; }); } catch (e) {}
 var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>';
 function slIds(){ return Object.keys(shortlist); }
-function slSave(){ try { localStorage.setItem(SL_KEY, JSON.stringify(slIds())); } catch (e) {} }
+/* A small log says when each barrier was saved or unsaved (s:1 saved, s:0 unsaved), so the saved list can be merged with a file or a backup without bringing back barriers that were unsaved. */
+var SLLOG_KEY = "wria14_shortlist_log", slLog = {};
+try { var rawL = JSON.parse(localStorage.getItem(SLLOG_KEY) || "{}"); if (rawL && typeof rawL === "object") slLog = rawL; } catch (e) { slLog = {}; }
+slIds().forEach(function(id){ if (!slLog[id]) slLog[id] = { s:1, t:"" }; });
+function slPersist(){ try { localStorage.setItem(SL_KEY, JSON.stringify(slIds())); localStorage.setItem(SLLOG_KEY, JSON.stringify(slLog)); } catch (e) {} }
+function slSave(){
+  var now = new Date().toISOString();
+  slIds().forEach(function(id){ if (!slLog[id] || !slLog[id].s) slLog[id] = { s:1, t:now }; });
+  Object.keys(slLog).forEach(function(id){ if (slLog[id].s && !shortlist[id]) slLog[id] = { s:0, t:now }; });
+  slPersist();
+  if (typeof notesFileQueue === "function") notesFileQueue();
+}
+/* Merge the saved list from a file or backup. The newest entry for each barrier wins. Returns how many barriers changed. */
+function slMergeData(src){
+  var changed = 0;
+  if (!src || typeof src !== "object") return 0;
+  Object.keys(src).forEach(function(id){
+    var r = src[id], l = slLog[id];
+    if (!r || (r.s !== 0 && r.s !== 1) || typeof r.t !== "string") return;
+    if (l && !(r.t > l.t)) return;
+    if ((r.s === 1) !== !!shortlist[id]){ changed += 1; if (r.s) shortlist[id] = true; else delete shortlist[id]; }
+    slLog[id] = { s:r.s, t:r.t };
+  });
+  slPersist();
+  if (changed && typeof slSync === "function"){ slSync(); if (slOnly) refresh(); }
+  return changed;
+}
 function starBtnHtml(it){
   return '<button type="button" class="star" data-star="' + esc(it.id) + '" aria-pressed="' + (shortlist[it.id] ? "true" : "false") + '" aria-label="Save barrier ' + esc(it.id) + '" title="Save or unsave this barrier">' + STAR_SVG + "</button>";
 }
@@ -5457,7 +5483,7 @@ function notesRankPill(it, n){
 function notesRender(){
   var box = $("notesBody"); if (!box || !selected) return;
   var id = selected.id, list = notesFor(id), total = Object.keys(notes).reduce(function(a, k){ return a + notes[k].length; }, 0);
-  var nb = Object.keys(notes).length, draft = notesDrafts[id] || "";
+  var nb = Object.keys(notes).length, draft = notesDrafts[id] || "", hasData = total + slIds().length;
   var lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var h = '<p class="nt-priv">' + lock + '<span>Private notes on barrier ' + esc(id) + '. Kept on this device only.</span></p>' +
     '<div class="nt-form nt-compose"><textarea id="ntText" rows="2" placeholder="What did you see here, or what should be checked next?" aria-label="New note for barrier ' + esc(id) + '">' + esc(draft) + '</textarea>' +
@@ -5473,7 +5499,7 @@ function notesRender(){
     '<li><b>What to write.</b> What you saw, who to contact, what to check next. Paste a web link to a file in Drive or SharePoint and it becomes clickable.</li>' +
     '<li><b>Date and rank.</b> Each note keeps the time you wrote it and the barrier rank then, so you can see later whether it moved.</li>' +
     '<li><b>Finding notes.</b> The search box matches words inside notes. The Notes button beside Saved lists only barriers you have written on.</li>' +
-    '<li><b>Keeping notes safe.</b> Notes live in this browser and are lost if its data is cleared. Back them up, or save automatically to a file.</li>' +
+    '<li><b>Keeping notes safe.</b> Notes and saved barriers live in this browser and are lost if its data is cleared. Back them up, or save automatically to a file.</li>' +
     (nfSupported ? '<li><b>Saving to a file.</b> Under Manage, choose Use my notes file. It saves after every change. No file yet? <button type="button" class="nt-quiet nt-inline" id="ntStarter">Get a starter file</button>, move it to a folder that is backed up, then choose it.</li>' : "") +
     '<li><b>Sharing.</b> Use Share this barrier to copy its notes as text, email them, or send them as a file the other person opens with Restore. To share every note, send a full backup.</li></ul></details>';
   /* manage: one quiet row with a status, and the tools inside */
@@ -5481,11 +5507,11 @@ function notesRender(){
   if (nfSupported && nfState === "ok"){ chipCls = "ok"; chip = esc(nfSaveLabel()); }
   else if (nfSupported && nfState === "needs"){ chipCls = "warn"; chip = "Reconnect to keep saving"; }
   else if (nfSupported && nfState === "blocked"){ chipCls = "warn"; chip = "Notes file not recognised"; }
-  else if (!total){ chip = "Backup and restore"; }
+  else if (!hasData){ chip = "Backup and restore"; }
   else if (notesBackupDue()){ chipCls = "warn"; chip = "Not backed up yet"; }
   else { chipCls = "ok"; chip = "Last backup " + esc(notesAgo(notesLastBackup())).toLowerCase(); }
   h += '<div class="nt-manage-row"><details class="nt-manage" id="ntManage"' + (notesManageOpen ? " open" : "") + '><summary><span class="dot ' + chipCls + '"></span><span>' + chip + '</span><span class="sp"></span><span class="nt-more">Manage</span></summary><div class="nt-mbody">' +
-    '<div class="nt-tools">' + (total ? '<button type="button" class="btn main" id="ntBackup">' + (nfState === "ok" ? "Save a copy" : "Back up") + '</button>' : "") + '<button type="button" class="btn" id="ntRestore">Restore</button><input type="file" id="ntFile" accept=".json,application/json" hidden>' + (total ? '<button type="button" class="btn" id="ntCsv">Export CSV</button>' : "") + '</div>' +
+    '<div class="nt-tools">' + (hasData ? '<button type="button" class="btn main" id="ntBackup">' + (nfState === "ok" ? "Save a copy" : "Back up") + '</button>' : "") + '<button type="button" class="btn" id="ntRestore">Restore</button><input type="file" id="ntFile" accept=".json,application/json" hidden>' + (total ? '<button type="button" class="btn" id="ntCsv">Export CSV</button>' : "") + '</div>' +
     (nfSupported && (nfState === "none" || nfState === "blocked") ? '<button type="button" class="btn nt-auto" id="ntAuto">Use my notes file</button>' : "") +
     '<div class="nt-snaps" id="ntSnaps"></div>' +
     (nfSupported && nfState !== "none" ? '<div class="nt-links"><button type="button" class="nt-quiet" id="ntEarlier">Previous versions</button><button type="button" class="nt-quiet" id="ntAutoOff">Stop saving to file</button></div>' : "") +
@@ -5597,7 +5623,7 @@ function notesBackupDue(){
 function notesPersist(){ try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
 function notesBackup(){
   var now = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
-  var data = { app:"wria14_notes", version:1, exported:now.toISOString(), notes:notes };
+  var data = { app:"wria14_notes", version:1, exported:now.toISOString(), notes:notes, saved:slLog };
   downloadText(JSON.stringify(data, null, 1), "application/json", "wria14_notes_backup_" + notesFileStamp(now) + ".json");
   try { localStorage.setItem(NOTES_BK, now.toISOString()); } catch (e) {}
   notesRender();
@@ -5631,8 +5657,12 @@ function notesRestore(file){
     try { data = JSON.parse(String(r.result)); } catch (e) { status("That file is not a notes backup.", 5000); return; }
     res = notesMergeData(data);
     if (!res){ status("That file is not a notes backup.", 5000); return; }
+    var sc = slMergeData(data.saved), parts = [];
     notesSave(); notesPersist(); notesRender(); notesCount();
-    status(res.added || res.updated ? "Restored " + res.added + " new note" + (res.added === 1 ? "" : "s") + (res.updated ? " and updated " + res.updated : "") + "." : "Nothing new in that backup. Your notes were already here.", 6000);
+    if (res.added) parts.push(res.added + " new note" + (res.added === 1 ? "" : "s"));
+    if (res.updated) parts.push("updated " + res.updated);
+    if (sc) parts.push(sc + " saved barrier change" + (sc === 1 ? "" : "s"));
+    status(parts.length ? "Restored " + parts.join(", ") + "." : "Nothing new in that backup. Your notes were already here.", 6000);
   };
   r.readAsText(file);
 }
@@ -5669,7 +5699,7 @@ function nfIdb(mode, fn, store){
     tx.onerror = function(){ rej(tx.error); db.close(); };
   }); });
 }
-function nfJson(){ return JSON.stringify({ app:"wria14_notes", version:1, exported:new Date().toISOString(), notes:notes }, null, 1); }
+function nfJson(){ return JSON.stringify({ app:"wria14_notes", version:1, exported:new Date().toISOString(), notes:notes, saved:slLog }, null, 1); }
 /* Look at the file before anything is written to it. kind: empty, valid, invalid or error */
 function nfCheck(h){
   return h.getFile().then(function(f){ return f.text(); }).then(function(t){
@@ -5728,6 +5758,7 @@ function nfWrite(){
     }
     var pre = Promise.resolve();
     if (c.kind === "valid"){
+      slMergeData(c.data.saved);
       var changed = JSON.stringify(c.data.notes) !== nfSynced, fc = nfCount(c.data.notes);
       if (changed || nfCount(notes) < fc - 1){
         pre = nfSnapshot(c.text).then(function(){
