@@ -430,10 +430,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:.9rem;margin-bottom:8px}
 .drow{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
 .drow .k{color:var(--muted);flex:none;max-width:48%}
 .drow .v{font-weight:600;text-align:right}
-<<<<<<< HEAD
 .drow .v.nodata{font-weight:500;color:var(--faint)}
-=======
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
 .drow.hit{background:#fff4e6;border-radius:6px;padding-left:8px;padding-right:8px;margin:0 -8px}
 .drow.hit .k,.drow.hit .v{color:var(--ink,#1a2b33)}
 .drow.hit .v{font-weight:800}
@@ -1500,11 +1497,7 @@ function activeChips(st){
   if (st.eofu) c.push({ key:"eofu", label:"End of Fish Use sites only" });
   if (st.nfb) c.push({ key:"nfb", label:"Non-Fish Bearing sites only" });
   var rkk = onKeys(st.recheck);
-<<<<<<< HEAD
   if (rkk.length) c.push({ key:"recheck", label:"Recheck: " + (rkk.length <= 2 ? rkk.map(rkLabel).join(" or ") : rkk.length + " flags") });
-=======
-  if (rkk.length) c.push({ key:"recheck", label:"Recheck: " + (rkk.length <= 2 ? rkk.join(" or ") : rkk.length + " flags") });
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
   var sbk = onKeys(st.sb);
   if (sbk.length) c.push({ key:"sb", label:"Subbasin: " + (sbk.length <= 2 ? sbk.map(function(k){ return sbNames[k] || k; }).join(" or ") : sbk.length + " subbasins") });
   var fk = onKeys(st.ftypes);
@@ -1512,12 +1505,9 @@ function activeChips(st){
   return c;
 }
 function activeFilterCount(st){ return activeChips(st).length; }
-<<<<<<< HEAD
 /* WDFW recheck codes that are abbreviations, spelled out for display */
 var RECHECK_NAMES = { "ER":"Engineer Review" };
 function rkLabel(t){ return RECHECK_NAMES[t] || t; }
-=======
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
 function recheckTokens(p){ return typeof p.recheck === "string" && p.recheck ? p.recheck.split(/\s*,\s*/).filter(Boolean) : []; }
 function applyFilters(items, st, now){
   now = now || Date.now();
@@ -1739,11 +1729,8 @@ function passShort(v){ return isNum(v) ? (v <= 0 ? "Total" : (v >= 100 ? "Not a 
 var CRIT_KEYS = { wsdrop_m:1, slope_pct:1, velocity_ms:1, depth_m:1, height_m:1, plunge_m:1 };
 function isNoMeasure(v){ return typeof v === "number" && isFinite(v) && v <= -99; }
 function fieldVal(f, p){
-<<<<<<< HEAD
   if (f[0] === "recheck" && typeof p.recheck === "string" && p.recheck) return p.recheck.split(/\s*,\s*/).filter(Boolean).map(rkLabel).join(", ");
   if (CRIT_KEYS[f[0]] && isNoMeasure(p[f[0]])) return "N/A";
-=======
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
   if (f[0] === "fish_use") return p.fish_use ? p.fish_use + (p.fish_use_crit ? " (" + p.fish_use_crit + ")" : "") : (p.fish_use_crit ? "Not recorded (" + p.fish_use_crit + ")" : null);
   if (f[0] === "pass_pct") return (isNum(p.pass_pct) || p.pass_note) ? passTextP(p) : null;
   return fmt(p[f[0]], f[2]);
@@ -1828,7 +1815,6 @@ var CRITERIA = [["WS Drop", "WS Drop (m)", "wsdrop_m", "Level A"], ["Slope", "Sl
                 ["Height", "Structure height (m)", "height_m", ""], ["Plunge", "Plunge pool depth (m)", "plunge_m", ""]];
 function criteriaHtml(p){
   var rows = "", hit = false;
-<<<<<<< HEAD
   var anyVal = CRITERIA.some(function(c){ var x = p[c[2]]; return isNum(x) && !isNoMeasure(x); });
   var isCulv = /culvert/i.test(String(p.ftype || ""));
   var lvA = /level\s*a/i.test(String(p.survey_method || "")), lvB = /level\s*b/i.test(String(p.survey_method || ""));
@@ -1837,19 +1823,11 @@ function criteriaHtml(p){
     var expected = (c[3] === "Level A" && (lvA || lvB || (isCulv && anyVal))) || (c[3] === "Level B" && lvB);   // a Level B survey also reports depth and velocity
     var na = isNoMeasure(raw) || (missing && expected);
     var v = na ? "N/A" : fmt(raw, 2);
-=======
-  CRITERIA.forEach(function(c){
-    var v = fmt(p[c[2]], 2);
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
     if (v === null || v === undefined || v === "") return;
     var on = String(p.barrier_reason || "").toLowerCase() === c[0].toLowerCase();
     if (on) hit = true;
     var lv = /level/i.test(p.survey_method || "") ? c[3] : "";      // culvert surveys are Level A or B. Dams, natural barriers and fishways have no level
-<<<<<<< HEAD
     rows += '<div class="drow' + (on ? " hit" : "") + '"><span class="k">' + esc(c[1]) + (lv ? ' <span class="lvl">' + lv + '</span>' : "") + '</span><span class="v' + (na ? " nodata" : "") + '">' + esc(v) + "</span></div>";
-=======
-    rows += '<div class="drow' + (on ? " hit" : "") + '"><span class="k">' + esc(c[1]) + (lv ? ' <span class="lvl">' + lv + '</span>' : "") + '</span><span class="v">' + esc(v) + "</span></div>";
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
   });
   if (!rows) return "";
   var nc = Number(p.culverts) > 1 ? "Lowest WS Drop and slope of " + Number(p.culverts) + " culverts." : "";
@@ -3793,11 +3771,7 @@ function drawList(){
     var sub = [it.p.stream || "Unnamed", it.p.trib ? "tributary to " + it.p.trib : ""].filter(Boolean).join(", ");
     if (listMode === "newest" || listMode === "oldest") sub = (it.p.survey_date ? "Surveyed " + it.p.survey_date : "No survey date") + ". " + sub;
     li.innerHTML = '<button type="button" class="item" data-id="' + esc(it.id) + '"' + (selected && selected.id === it.id ? ' aria-current="true"' : "") + ">" +
-<<<<<<< HEAD
       '<span class="rk"><span class="sr">Rank </span>' + (it.ranked ? it.rank : '<span title="Not ranked">\u2013</span>') + '</span><span class="nm">' + esc(it.id) + noteMarkHtml(it.id) + (it.natural ? ' <span class="ntag">Natural<span class="sr"> barrier</span></span>' : "") + (it.nfb ? ' <span class="ntag" title="Non-Fish Bearing">NFB<span class="sr"> (Non-Fish Bearing)</span></span>' : "") + (it.eofu ? ' <span class="ntag">End of Fish Use</span>' : "") + changeTag(it) + "</span>" +
-=======
-      '<span class="rk"><span class="sr">Rank </span>' + (it.ranked ? it.rank : '<span title="Not ranked">\u2013</span>') + '</span><span class="nm">' + esc(it.id) + (it.natural ? ' <span class="ntag">Natural<span class="sr"> barrier</span></span>' : "") + (it.nfb ? ' <span class="ntag" title="Non-Fish Bearing">NFB<span class="sr"> (Non-Fish Bearing)</span></span>' : "") + (it.eofu ? ' <span class="ntag">End of Fish Use</span>' : "") + changeTag(it) + "</span>" +
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
       '<span class="sc" style="background:' + scoreBg(it) + '"><span class="swatch" style="background:' + it.tier.color + '" title="' + esc(it.tier.label) + '"></span><span class="sr">' + esc(it.tier.label) + ", score </span>" + (isNum(it.p.total) ? it.p.total : "n/a") + "</span>" +
       '<span class="sub">' + esc(sub) + "</span></button>" + starBtnHtml(it);
     frag.appendChild(li);
@@ -4164,11 +4138,7 @@ document.addEventListener("click", function(ev){ if (!ev.target.isConnected) ret
 var rkOpts = [], rkActive = -1;
 function rkShown(){
   var q = $("rkInput").value.trim().toLowerCase();
-<<<<<<< HEAD
   return rkOpts.filter(function(o){ return !q || o.key.toLowerCase().indexOf(q) !== -1 || rkLabel(o.key).toLowerCase().indexOf(q) !== -1; });
-=======
-  return rkOpts.filter(function(o){ return !q || o.key.toLowerCase().indexOf(q) !== -1; });
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
 }
 function renderRkList(){
   var ul = $("rkList"), shown = rkShown();
@@ -4178,11 +4148,7 @@ function renderRkList(){
     var li = document.createElement("li");
     li.id = "rkopt-" + i; li.className = "mc-opt" + (i === rkActive ? " act" : ""); li.setAttribute("role", "option");
     li.setAttribute("aria-selected", String(!!st.recheck[o.key])); li.dataset.key = o.key;
-<<<<<<< HEAD
     li.innerHTML = '<span class="mc-check" aria-hidden="true"></span><span class="mc-lab">' + esc(rkLabel(o.key)) + '</span><span class="n">' + o.count + "</span>";
-=======
-    li.innerHTML = '<span class="mc-check" aria-hidden="true"></span><span class="mc-lab">' + esc(o.key) + '</span><span class="n">' + o.count + "</span>";
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
     ul.appendChild(li);
   });
   if (!shown.length){ var none = document.createElement("li"); none.className = "mc-none"; none.setAttribute("role", "presentation"); none.textContent = "No matching flag"; ul.appendChild(none); }
@@ -4192,11 +4158,7 @@ function renderRkChips(){
   var box = $("rkChips"); box.innerHTML = "";
   onKeys(st.recheck).forEach(function(k){
     var el = document.createElement("span"); el.className = "mc-chip";
-<<<<<<< HEAD
     el.innerHTML = "<span>" + esc(rkLabel(k)) + '</span><button type="button" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(rkLabel(k)) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
-=======
-    el.innerHTML = "<span>" + esc(k) + '</span><button type="button" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(k) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
->>>>>>> f8f2e6b7a6b2384f455a8cf68def82e2e1a498fe
     box.appendChild(el);
   });
 }
