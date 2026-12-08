@@ -50,7 +50,7 @@ button{cursor:pointer}
 .searchbox input:hover{border-color:#c4d0d8}
 .searchbox input:focus{background:#fff;border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(27,63,149,.22)}
 .searchbox svg{position:absolute;left:13px;top:12px;width:18px;height:18px;fill:none;stroke:var(--faint);stroke-width:2;pointer-events:none}
-.fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .fbar .count{font-size:.84rem;color:var(--muted)}
 .fbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.86rem;transition:background .15s}
 .fbtn:hover{background:var(--tint)}
@@ -184,7 +184,8 @@ body.has-detail .tierkey{display:none}
 .item:hover{background:var(--soft)}
 .item[aria-current="true"]{background:var(--tint);box-shadow:inset 3px 0 0 var(--brand)}
 .item .rk{grid-row:1/3;text-align:right;color:var(--faint);font-size:.8rem}
-.item .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm{font-weight:600;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.item .nm .ntag{white-space:nowrap}
 .item .sub{grid-column:2/4;color:var(--muted);font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .sc{display:flex;gap:7px;align-items:center;font-weight:600;font-size:.88rem;border-radius:999px;padding:1px 10px 1px 8px;min-width:62px}
 .swatch{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(22,33,43,.7);flex:none}
@@ -237,11 +238,75 @@ body.has-detail .tierkey{display:none}
 .mini li{display:grid;grid-template-columns:106px 1fr 46px;gap:8px;align-items:center;font-size:.78rem;margin:5px 0}
 .mini .bar{height:5px;background:#fff}
 .mini .v{text-align:right;color:var(--muted)}
-.tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:#fff}
-.tab{border:0;background:none;padding:10px 9px;font-weight:600;font-size:.9rem;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;gap:0;padding:0 12px 0 6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:#fff}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:0 1 auto;white-space:nowrap;border:0;background:none;padding:10px 7px;font-weight:600;font-size:.84rem;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
 .tabpanel[hidden]{display:none}
+.nmark{display:inline-flex;vertical-align:-2px;margin-left:5px;color:var(--brand)}
+.nmark[hidden]{display:none}
+.nmark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.tabn{position:absolute;top:2px;right:-4px;min-width:15px;padding:0 4px;border-radius:999px;background:var(--brand);color:#fff;font-size:.66rem;font-weight:700;line-height:15px;text-align:center;pointer-events:none}
+.tabn[hidden]{display:none}
+.nt-form textarea{width:100%;min-height:84px;resize:vertical;box-sizing:border-box;border:1px solid #c4d0d8;border-radius:10px;padding:8px 10px;font:inherit;font-size:.92rem;color:var(--ink);background:#fff}
+.nt-form textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.nt-act{display:flex;gap:8px;align-items:center;margin:6px 0 4px}
+.nt-act .btn{padding:5px 14px;font-size:.84rem}
+.nt-act .btn.main{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nt-act .btn.main:hover{background:var(--brand-ink)}
+.nt-act .nt-hint{margin-left:auto;color:var(--muted);font-size:.8rem}
+.nt-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nt-item{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--soft)}
+.nt-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.8rem;margin-bottom:4px}
+.nt-meta .sp{flex:1}
+.nt-meta .linkbtn{font-size:.8rem}
+.nt-rank{margin-top:6px;color:var(--muted);font-size:.8rem}
+.nt-tips{margin-top:12px;border-radius:12px;background:var(--tint);color:var(--brand-ink);font-size:.82rem}
+.nt-tips summary{padding:8px 12px;cursor:pointer;font-weight:700;list-style:none}
+.nt-tips summary::-webkit-details-marker{display:none}
+.nt-tips summary::before{content:"\25B8";display:inline-block;margin-right:6px;transition:transform .15s}
+.nt-tips[open] summary::before{transform:rotate(90deg)}
+.nt-tips ul{margin:0;padding:0 14px 10px 28px;display:flex;flex-direction:column;gap:6px;line-height:1.38}
+.nt-share{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.nt-share span{font-weight:600;margin-right:2px}
+.nt-share .btn{padding:3px 11px;font-size:.78rem}
+.nt-priv,.nt-foot{display:flex;gap:7px;align-items:flex-start;margin:0 0 10px;color:var(--muted);font-size:.84rem;line-height:1.35}
+.nt-foot{margin:14px 0 0;font-size:.8rem}
+.nt-priv svg,.nt-foot svg{flex:none;width:15px;height:15px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nt-compose textarea{min-height:56px;max-height:220px;resize:none;transition:box-shadow .15s}
+.nt-act .btn[disabled]{opacity:.45;cursor:default}
+.nt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:16px 6px 6px;padding:18px 14px;border:1.5px dashed #c4d0d8;border-radius:14px;color:var(--muted);font-size:.86rem}
+.nt-empty svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.nt-empty b{color:var(--ink);font-size:.95rem}
+.nt-item{border-left:4px solid var(--accent);animation:ntin .25s ease-out}
+@keyframes ntin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt-item{animation:none}}
+.nt-meta time{font-weight:600;color:var(--ink)}
+.nt-ed{font-style:italic}
+.nt-text a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.nt-rank{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nt-rank .ctag{margin-left:0}
+.nt-manage-row{display:flex;gap:8px;align-items:flex-start;margin-top:14px}
+.nt-manage{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff}
+.nt-manage summary{display:flex;gap:8px;align-items:center;padding:8px 10px;cursor:pointer;font-size:.84rem;font-weight:600;color:var(--ink);list-style:none}
+.nt-manage summary::-webkit-details-marker{display:none}
+.nt-manage summary .sp{flex:1}
+.nt-more{color:var(--brand);font-size:.8rem}
+.nt-manage[open] .nt-more::after{content:" \25B4"}
+.nt-manage:not([open]) .nt-more::after{content:" \25BE"}
+.nt-manage .dot{width:9px;height:9px;border-radius:50%;background:#b7c3cb;flex:none}
+.nt-manage .dot.ok{background:#2f9e5b}
+.nt-manage .dot.warn{background:#d98a0b}
+.nt-mbody{padding:0 10px 10px}
+.nt-mbody .nt-tools{margin-top:0;padding-top:0;border-top:0}
+.nt-mbody .note{margin:8px 0 0;font-size:.8rem}
+.nt-auto{display:block;width:100%;margin-top:2px;padding:8px 14px;font-size:.88rem}
+.nt-warnhint{margin:6px 0 10px !important}
+.nt-rc{padding:7px 12px;font-size:.8rem;white-space:nowrap}
+.nt-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.nt-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.nt-tools .btn{padding:4px 12px;font-size:.8rem}
 .tabpanel:focus-visible{outline-offset:-3px}
 .detail-foot{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 12px;border-top:1px solid var(--line);background:#fff}
 .detail-foot .btn{flex:1;text-align:center;text-decoration:none;color:var(--ink);padding:7px 8px;font-size:.84rem;display:inline-block}
@@ -365,6 +430,18 @@ table.kv{border-collapse:collapse;width:100%;font-size:.9rem;margin-bottom:8px}
 .drow{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
 .drow .k{color:var(--muted);flex:none;max-width:48%}
 .drow .v{font-weight:600;text-align:right}
+.drow .v.nodata{font-weight:500;color:var(--faint)}
+.drow.hit{background:#fff4e6;border-radius:6px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.drow.hit .k,.drow.hit .v{color:var(--ink,#1a2b33)}
+.drow.hit .v{font-weight:800}
+.lvl{font-size:.72em;color:var(--muted);font-weight:600;margin-left:4px;opacity:.85}
+.csub{font-size:.72rem;font-weight:600;color:var(--muted);margin:10px 0 2px}.csub:first-child{margin-top:4px}
+details.svy>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 2px;font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.02em}
+details.svy>summary::-webkit-details-marker{display:none}
+details.svy>summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.svs{font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+details.svy[open] .chev{transform:rotate(225deg);margin-top:3px}
 .drow.long{display:block}
 .drow.long .v{display:block;text-align:left;margin-top:2px}
 .stab{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
@@ -549,6 +626,7 @@ body.has-detail .leaflet-bottom.leaflet-right{right:416px}
 .layersbtn[aria-expanded="true"]{background:var(--brand);color:#fff}
 .popover{position:absolute;z-index:950;left:412px;bottom:84px;width:320px;padding:14px 16px;max-height:70vh;overflow:auto;border-radius:14px}
 .popover[hidden]{display:none}
+.mapoptpill,.popclose{display:none}
 .popover h3{margin:0 0 6px;font-size:.8rem;color:var(--muted);font-weight:600}
 .popover details.dd{border:0}
 .popover details.dd > summary{padding:2px 0;font-size:.8rem;color:var(--muted);font-weight:600}
@@ -721,7 +799,15 @@ dialog td.num,dialog th.num{text-align:right}
   .pbtn.opt{display:none}
   .detail{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:64%;z-index:1010}
   .mapbar{display:none}
-  .popover{display:none}
+  .mapoptpill{display:inline-block}
+  .pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:4px}
+  .pills::-webkit-scrollbar{display:none}
+  .pbtn{flex:none}
+  .popover{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-height:58vh;z-index:1200;padding-top:10px}
+  .popover .ptabs{margin-right:44px}
+  .popclose{display:flex;position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2f5;align-items:center;justify-content:center;z-index:2}
+  .popclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  body.pop-open .finder,body.pop-open .detail,body.pop-open .mctl,body.pop-open .measure,body.pop-open .leaflet-bottom.leaflet-right{display:none !important}
   .leaflet-bottom.leaflet-left{display:none}
   .mctl{margin-bottom:var(--map-pad,48%) !important}
   body.has-detail .leaflet-bottom.leaflet-right{right:0}
@@ -737,6 +823,7 @@ dialog td.num,dialog th.num{text-align:right}
 
 <div class="stage">
   <div class="pills">
+    <button type="button" class="pbtn mapoptpill" id="btnMapOpts" aria-expanded="false" aria-controls="layersPop">Map options</button>
     <button type="button" class="pbtn" id="btnTable" aria-pressed="false">Table</button>
     <button type="button" class="pbtn" id="btnAbout">Methodology</button>
     <button type="button" class="pbtn" id="btnHelp">Help</button>
@@ -772,6 +859,10 @@ dialog td.num,dialog th.num{text-align:right}
         <button type="button" class="fbtn" id="slBtn" aria-pressed="false" title="Show only your saved barriers">
           <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></svg>
           <span>Saved</span><span class="n" id="slN" hidden></span>
+        </button>
+        <button type="button" class="fbtn" id="ntBtn" aria-pressed="false" title="Show only barriers where you have written notes">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
+          <span>Notes</span><span class="n" id="ntN" hidden></span>
         </button>
       </div>
       <div class="chips" id="chips" aria-label="Active filters"></div>
@@ -815,6 +906,12 @@ dialog td.num,dialog th.num{text-align:right}
           </div></div></details>
         <details class="dd fg" id="passGroup"><summary><span class="ft">Passability</span><span class="fsum" data-fsum="pass" hidden></span></summary><div class="fgb">
           <div id="passBox"></div>
+          <div class="fsub" id="reasonHead" hidden>Barrier reason</div>
+          <div id="reasonBox"><div class="mcombo" id="brCombo">
+            <div class="mc-chips" id="brChips"></div>
+            <div class="mc-field"><input id="brInput" type="text" role="combobox" aria-expanded="false" aria-controls="brList" aria-autocomplete="list" aria-label="Barrier reasons. Type to search and pick one or more." placeholder="All barrier reasons" autocomplete="off"><button type="button" class="mc-toggle" id="brToggle" tabindex="-1" aria-label="Show or hide the barrier reason list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
+            <ul class="mc-list" id="brList" role="listbox" aria-multiselectable="true" aria-label="Barrier reasons" hidden></ul>
+          </div></div>
           <div class="note">Unknown has no passability rating. Not applicable (N/A) means the table gives none. Modeled as 33% means the model assumed a value because the barrier has no rating.</div></div></details>
         <details class="dd fg" id="netGroup"><summary><span class="ft">Network</span><span class="fsum" data-fsum="net" hidden></span></summary><div class="fgb">
           <div id="dsBlock">
@@ -833,13 +930,15 @@ dialog td.num,dialog th.num{text-align:right}
             <div class="note" id="uhNote"></div>
           </div></div></details>
         <details class="dd fg" id="ftGroup"><summary><span class="ft">Feature type</span><span class="fsum" data-fsum="ftype" hidden></span></summary><div class="fgb">
-          <label class="chk" id="natRow" title="Natural features such as waterfalls. They are scored for the habitat they block but not ranked, and may not be project candidates."><input type="checkbox" id="hideNat"><span>Hide natural barriers</span><span class="n" id="natN"></span></label>
           <div class="mcombo" id="ftCombo">
             <div class="mc-chips" id="ftChips"></div>
             <div class="mc-field"><input id="ftInput" type="text" role="combobox" aria-expanded="false" aria-controls="ftList" aria-autocomplete="list" aria-label="Feature types. Type to search and pick one or more." placeholder="All feature types" autocomplete="off"><button type="button" class="mc-toggle" id="ftToggle" tabindex="-1" aria-label="Show or hide the feature type list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
             <ul class="mc-list" id="ftList" role="listbox" aria-multiselectable="true" aria-label="Feature types" hidden></ul>
           </div>
           <div class="note">Combined types such as Culvert, Fishway count under each part.</div>
+          <label class="chk" id="natRow" title="Natural features such as waterfalls. They are scored for the habitat they block but not ranked, and may not be project candidates."><input type="checkbox" id="hideNat"><span>Hide natural barriers</span><span class="n" id="natN"></span></label>
+          <label class="chk" id="eofuRow" hidden title="Barriers where staff reading of the WDFW report found that fish use ends at the site. This is a flag only. It does not change any score."><input type="checkbox" id="onlyEofu"><span>Only End of Fish Use sites</span><span class="n" id="eofuN"></span></label>
+          <label class="chk" id="nfbRow" hidden title="Sites on a stream WDFW or staff found to be Non-Fish Bearing. They are scored for reference but not ranked."><input type="checkbox" id="onlyNfb"><span>Only Non-Fish Bearing sites</span><span class="n" id="nfbN"></span></label>
           <div id="fillGroup" hidden style="margin-top:14px"><div class="fsub">Road fill</div>
             <div class="row2">
               <input id="fMin" type="number" inputmode="decimal" step="any" placeholder="Min" aria-label="Minimum road fill">
@@ -856,7 +955,7 @@ dialog td.num,dialog th.num{text-align:right}
           <div id="useBlock" style="margin-top:14px"><div class="fsub">Fish use recorded</div><div class="note" style="margin-top:0">From SWIFD. Barriers with any selected species.</div><div id="useBox"></div></div>
         </div></details>
         <details class="dd fg" id="ownGroup"><summary><span class="ft">Ownership</span><span class="fsum" data-fsum="own" hidden></span></summary><div class="fgb" id="ownerBox"></div></details>
-        <details class="dd fg" id="surveyGroup"><summary><span class="ft">Last surveyed</span><span class="fsum" data-fsum="survey" hidden></span></summary><div class="fgb">
+        <details class="dd fg" id="surveyGroup"><summary><span class="ft">Last surveyed and recheck</span><span class="fsum" data-fsum="survey" hidden></span></summary><div class="fgb">
           <label class="lbl" for="sPreset">Surveyed</label>
           <select id="sPreset">
             <option value="">Any time</option>
@@ -869,7 +968,12 @@ dialog td.num,dialog th.num{text-align:right}
           <div class="row2" style="margin-top:10px;align-items:flex-end">
             <div class="grow"><label class="lbl" for="sFrom">From</label><input id="sFrom" type="date"></div>
             <div class="grow"><label class="lbl" for="sTo">To</label><input id="sTo" type="date"></div>
-          </div></div></details>
+          </div>
+          <div id="rcheckBlock" hidden style="margin-top:14px"><div class="fsub">WDFW recheck flag</div><div class="mcombo" id="rkCombo">
+            <div class="mc-chips" id="rkChips"></div>
+            <div class="mc-field"><input id="rkInput" type="text" role="combobox" aria-expanded="false" aria-controls="rkList" aria-autocomplete="list" aria-label="WDFW recheck flags. Type to search and pick one or more." placeholder="All recheck flags" autocomplete="off"><button type="button" class="mc-toggle" id="rkToggle" tabindex="-1" aria-label="Show or hide the recheck flag list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
+            <ul class="mc-list" id="rkList" role="listbox" aria-multiselectable="true" aria-label="WDFW recheck flags" hidden></ul>
+          </div><div class="note">The reason WDFW lists for a site to be looked at again. A site can have more than one.</div></div></div></details>
       </div>
       <div class="sheet-foot"><button type="button" class="primary" id="sheetDone">Show barriers</button></div>
     </div>
@@ -893,6 +997,7 @@ dialog td.num,dialog th.num{text-align:right}
       <button type="button" role="tab" class="tab" id="tabbtn-network" data-tab="network" aria-controls="tab-network" aria-selected="false" tabindex="-1">Network</button>
       <button type="button" role="tab" class="tab" id="tabbtn-habitat" data-tab="habitat" aria-controls="tab-habitat" aria-selected="false" tabindex="-1" hidden>Habitat</button>
       <button type="button" role="tab" class="tab" id="tabbtn-whatif" data-tab="whatif" aria-controls="tab-whatif" aria-selected="false" tabindex="-1">Impact</button>
+      <button type="button" role="tab" class="tab" id="tabbtn-notes" data-tab="notes" aria-controls="tab-notes" aria-selected="false" tabindex="-1">Notes<span class="tabn" id="notesN" hidden></span></button>
     </div>
     <div class="detail-body" id="dBody"></div>
     <div class="detail-foot" id="dFoot"></div>
@@ -904,6 +1009,7 @@ dialog td.num,dialog th.num{text-align:right}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>Map options</button>
   </div>
   <div class="popover card" id="layersPop" hidden>
+    <button type="button" class="popclose" id="popClose" aria-label="Close Map options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="ptabs" role="tablist" aria-label="Map options">
       <button type="button" role="tab" data-ptab="layers" aria-selected="true">Layers</button>
       <button type="button" role="tab" data-ptab="legend" aria-selected="false">Legend</button>
@@ -1013,7 +1119,8 @@ var CONFIG = {
   habitatUrl: "habitat.geojson",   // optional: reach polygons with restoration and conservation priority
   watershedsUrl: "watersheds.geojson", // optional: watershed polygons
   subbasinsUrl: "subbasins.geojson",   // optional: HUC12 subbasin polygons (properties name and huc12)
-  reviewUrl: "review_areas.geojson",   // optional: areas the group is asked to review (properties title, question, details, barriers, status)
+  reviewUrl: "review_areas.geojson",   // optional: areas the group is asked to review (properties title, question, details, barriers, status, urgency, category)
+  repairedUrl: "repaired_sites.geojson",   // optional: WDFW sites with a barrier repair recorded (properties id, type, year, pass, stream, trib, form_url). Loaded only when the chip is turned on
   edhUrl: "edh_connectors.geojson",    // optional: EDH connector lines (property c is 1 for culverts and 2 for other kinds). Loaded only when the chip is turned on
   swifdUrl: "swifd.geojson",           // optional: SWIFD fish distribution lines on the model's streams (properties sp, run, dist, use, life)
   // the Habitat Prioritization app (Mason Conservation District); a barrier's location is added to the address so it opens there
@@ -1043,8 +1150,8 @@ var CATEGORIES = [
 ];
 CATEGORIES.sort(function(x, y){ return y.max - x.max; });   // heaviest category first; ties keep the model order
 var FIELDS = [
-  ["trib","Tributary to"],["owner","Ownership (owner type)"],["ftype","Feature type"],["survey_date","Last surveyed"],["snap_status","Location check"],["pot_species","Potential species"],["species","Species recorded"],["road_fill","Road fill (" + CONFIG.roadFillUnit + ")",1],
-  ["pass_pct","Barrier passability",0],
+  ["trib","Tributary to"],["owner","Ownership (owner type)"],["ftype","Feature type"],["survey_date","Last surveyed"],["snap_status","Location check"],["pot_species","Potential species"],["species","Species recorded"],["road_fill","Road fill (" + CONFIG.roadFillUnit + ")",1],["recheck","WDFW recheck flag"],["survey_method","Survey method"],["blockage","Blockage (WDFW natural barrier report)"],["nat_type","Natural barrier type"],["slope_pct","Slope (%)",2],["wsdrop_m","WS Drop (m)",2],["velocity_ms","Velocity (m/s)",2],["depth_m","Depth (m)",2],["height_m","Structure height (m)",2],["plunge_m","Plunge pool depth (m)",2],
+  ["pass_pct","Barrier passability",0],["barrier_reason","Barrier reason"],["fish_use","Fish use"],
   ["use_chinook","Fish use, Chinook (SWIFD)",0],["use_coho","Fish use, Coho (SWIFD)",0],["use_steelhead","Fish use, Steelhead (SWIFD)",0],
   ["use_chum","Fish use, Chum (SWIFD)",0],["use_cutthroat","Fish use, Cutthroat (SWIFD)",0],
   ["n_species","Number of species benefitting",0],
@@ -1140,14 +1247,18 @@ function buildModel(fc){
     p.survey_date = ms === null ? null : isoOf(ms);
     var snap = typeof p.snap_status === "string" ? p.snap_status : null;
     p.snap_status = snap === null ? null : (SNAP_LABELS[snap] || snap);
+    if (p.barrier_reason === "Water surface drop") p.barrier_reason = "WS Drop";   // exports made before the shorter name
     var rf = typeof p.road_fill === "string" ? parseFloat(p.road_fill) : p.road_fill;
     items.push({ p:p, id:String(p.id), ll:[f.geometry.coordinates[1], f.geometry.coordinates[0]],
       survey:ms, pot:splitSpecies(p.pot_species), fill:isNum(rf) ? rf : null, snap:snap,
-      natural:/natural/i.test(typeof p.ftype === "string" ? p.ftype : ""), types:typeTokens(p.ftype) });
+      natural:/natural/i.test(typeof p.ftype === "string" ? p.ftype : ""), eofu:!!p.end_fish_use, nfb:!!p.nfb, types:typeTokens(p.ftype) });
   });
   items.sort(function(a, b){
     var ta = isNum(a.p.total) ? a.p.total : -1, tb = isNum(b.p.total) ? b.p.total : -1;
-    return (tb - ta) || a.id.localeCompare(b.id);
+    // same score: WDFW Significant Reach (Yes, Unknown or blank, No), WDFW Potential Habitat Gain, the model's species points, the model's upstream miles, then the ID
+    var sr = function(p){ return p.sig_reach === "Yes" ? 0 : (p.sig_reach === "No" ? 2 : 1); }, nm = function(v){ return isNum(v) ? v : -1; };
+    var sp = function(p){ return ["s_chinook", "s_coho", "s_steelhead", "s_chum", "s_cutthroat", "s_species"].reduce(function(t, k){ return t + (isNum(p[k]) ? p[k] : 0); }, 0); };
+    return (tb - ta) || (sr(a.p) - sr(b.p)) || (nm(b.p.hab_gain_wdfw) - nm(a.p.hab_gain_wdfw)) || (sp(b.p) - sp(a.p)) || (nm(b.p.us_dist) - nm(a.p.us_dist)) || a.id.localeCompare(b.id);
   });
   // Natural barriers (ranked false in the data) are scored but not ranked. They get no rank and are not counted in "of N".
   // ord is the order among all barriers by score, used only to sort lists.
@@ -1332,6 +1443,7 @@ function typeTokens(v){
   return out.length ? out : ["Not recorded"];
 }
 var PASS_OPTIONS = [["total", "Total barrier (0% passable)"], ["partial", "Partial barrier (1 to 99% passable)"], ["assumed", "Unknown, modeled as 33% passable"], ["unknown", "Unknown"], ["na", "Not applicable (N/A)"], ["none", "Not a barrier (100% passable)"]];
+var NO_REASON = "No reason recorded";
 var PASS_SHORT = { total:"Total", partial:"Partial", none:"Not a barrier", unknown:"Unknown", assumed:"Unknown, modeled as 33%", na:"N/A" };
 function passKey(v){ if (!isNum(v)) return "unknown"; if (v <= 0) return "total"; if (v >= 100) return "none"; return "partial"; }
 // what a barrier's passability is, as one of: total, partial, none, assumed, unknown, na
@@ -1344,8 +1456,8 @@ function passKeyP(p){
 var NO_WS = "Not in a mapped watershed";
 var sbPolys = [], sbNames = {};
 function defaultFilters(){
-  return { q:"", tiers:{top:true,high:true,med:true,low:true}, min:null, max:null, ownersOff:{}, ftypes:{}, pass:{}, ws:{}, rc:{}, rest:{}, cons:{}, use:{},
-           pot:{}, sPreset:"", sFrom:null, sTo:null, fMin:null, fMax:null, nat:false, ds:"", uh:null, u0:null, sb:{} };
+  return { q:"", tiers:{top:true,high:true,med:true,low:true}, min:null, max:null, ownersOff:{}, ftypes:{}, pass:{}, reason:{}, ws:{}, rc:{}, rest:{}, cons:{}, use:{},
+           pot:{}, sPreset:"", sFrom:null, sTo:null, fMin:null, fMax:null, nat:false, eofu:false, nfb:false, recheck:{}, ds:"", uh:null, u0:null, sb:{} };
 }
 function onKeys(o){ return Object.keys(o).filter(function(k){ return o[k]; }); }
 function activeChips(st){
@@ -1358,6 +1470,8 @@ function activeChips(st){
   if (st.min !== null || st.max !== null) c.push({ key:"score", label:"Score " + (st.max === null ? st.min + " or more" : (st.min === null ? "up to " + st.max : st.min + " to " + st.max)) });
   var pa = PASS_OPTIONS.map(function(o){ return o[0]; }).filter(function(k){ return st.pass[k]; });
   if (pa.length) c.push({ key:"pass", label:"Passability: " + pa.map(function(k){ return PASS_SHORT[k] || k; }).join(", ") });
+  var brk = onKeys(st.reason);
+  if (brk.length) c.push({ key:"reason", label:"Barrier reason: " + (brk.length <= 2 ? brk.join(" or ") : brk.length + " reasons") });
   var wk = onKeys(st.ws);
   if (wk.length) c.push({ key:"ws", label:"Watershed: " + (wk.length <= 2 ? wk.join(" or ") : wk.length + " watersheds") });
   var rck = onKeys(st.rc);
@@ -1380,6 +1494,10 @@ function activeChips(st){
   if (st.uh !== null) c.push({ key:"uh", label:"Upstream " + st.uh + " mi or more" });
   if (st.u0 !== null) c.push({ key:"u0", label:"Next total barrier " + st.u0 + " mi or more" });
   if (st.nat) c.push({ key:"nat", label:"Natural barriers hidden" });
+  if (st.eofu) c.push({ key:"eofu", label:"End of Fish Use sites only" });
+  if (st.nfb) c.push({ key:"nfb", label:"Non-Fish Bearing sites only" });
+  var rkk = onKeys(st.recheck);
+  if (rkk.length) c.push({ key:"recheck", label:"Recheck: " + (rkk.length <= 2 ? rkk.map(rkLabel).join(" or ") : rkk.length + " flags") });
   var sbk = onKeys(st.sb);
   if (sbk.length) c.push({ key:"sb", label:"Subbasin: " + (sbk.length <= 2 ? sbk.map(function(k){ return sbNames[k] || k; }).join(" or ") : sbk.length + " subbasins") });
   var fk = onKeys(st.ftypes);
@@ -1387,10 +1505,14 @@ function activeChips(st){
   return c;
 }
 function activeFilterCount(st){ return activeChips(st).length; }
+/* WDFW recheck codes that are abbreviations, spelled out for display */
+var RECHECK_NAMES = { "ER":"Engineer Review" };
+function rkLabel(t){ return RECHECK_NAMES[t] || t; }
+function recheckTokens(p){ return typeof p.recheck === "string" && p.recheck ? p.recheck.split(/\s*,\s*/).filter(Boolean) : []; }
 function applyFilters(items, st, now){
   now = now || Date.now();
   var yr = 365.25 * 864e5;
-  var potKeys = onKeys(st.pot), useKeys = onKeys(st.use), ftKeys = onKeys(st.ftypes), paKeys = onKeys(st.pass), rsKeys = onKeys(st.rest), cnKeys = onKeys(st.cons), wsKeys = onKeys(st.ws), rcKeys = onKeys(st.rc), sbKeys = onKeys(st.sb);
+  var potKeys = onKeys(st.pot), useKeys = onKeys(st.use), ftKeys = onKeys(st.ftypes), paKeys = onKeys(st.pass), brKeys = onKeys(st.reason), rsKeys = onKeys(st.rest), cnKeys = onKeys(st.cons), wsKeys = onKeys(st.ws), rcKeys = onKeys(st.rc), sbKeys = onKeys(st.sb), rkKeys = onKeys(st.recheck);
   var q = st.q.trim().toLowerCase();
   return items.filter(function(it){
     var p = it.p;
@@ -1400,10 +1522,14 @@ function applyFilters(items, st, now){
     if (p.owner !== null && st.ownersOff[p.owner]) return false;
     if (ftKeys.length && !(it.types || typeTokens(p.ftype)).some(function(t){ return st.ftypes[t]; })) return false;
     if (paKeys.length && !st.pass[passKeyP(p)]) return false;
+    if (brKeys.length && !st.reason[p.barrier_reason || NO_REASON]) return false;
     if (wsKeys.length && !st.ws[p.watershed || NO_WS]) return false;
     if (rcKeys.length && !(it.reach && st.rc[reachKey(it.reach)])) return false;
     if (sbKeys.length && !st.sb[p.huc12 || ""]) return false;
     if (st.nat && it.natural) return false;
+    if (st.eofu && !it.eofu) return false;
+    if (st.nfb && !it.nfb) return false;
+    if (rkKeys.length && !recheckTokens(p).some(function(t){ return st.recheck[t]; })) return false;
     if (st.ds){ if (!isNum(p.ds_count)) return false; if (st.ds === "none" ? p.ds_count !== 0 : p.ds_count === 0) return false; }
     if (st.uh !== null && !(isNum(p.us_dist) && p.us_dist >= st.uh)) return false;
     if (st.u0 !== null && !(isNum(p.us_dist_0pass) && p.us_dist_0pass >= st.u0)) return false;
@@ -1421,7 +1547,7 @@ function applyFilters(items, st, now){
       if (st.fMin !== null && it.fill < st.fMin) return false;
       if (st.fMax !== null && it.fill > st.fMax) return false;
     }
-    if (q && [it.id, p.stream, p.trib].join(" ").toLowerCase().indexOf(q) === -1) return false;
+    if (q && [it.id, p.stream, p.trib, (typeof notes !== "undefined" && notes[it.id]) ? notes[it.id].map(function(m){ return m.x; }).join(" ") : ""].join(" ").toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
 }
@@ -1457,6 +1583,7 @@ function encodeState(st, extra){
   var own = onKeys(st.ownersOff); if (own.length) p.set("own", own.join("|"));
   var fkk = onKeys(st.ftypes); if (fkk.length) p.set("ft", fkk.join("|"));
   var pak = onKeys(st.pass); if (pak.length) p.set("pa", pak.join(","));
+  var brk2 = onKeys(st.reason); if (brk2.length) p.set("br", brk2.join("|"));
   var wsk = onKeys(st.ws); if (wsk.length) p.set("ws", wsk.join("|"));
   var rck2 = onKeys(st.rc); if (rck2.length) p.set("rc", rck2.join("|"));
   var rpk = onKeys(st.rest); if (rpk.length) p.set("rp", rpk.join("|"));
@@ -1469,6 +1596,9 @@ function encodeState(st, extra){
   if (st.fMin !== null) p.set("fmin", String(st.fMin));
   if (st.fMax !== null) p.set("fmax", String(st.fMax));
   if (st.nat) p.set("nn", "1");
+  if (st.eofu) p.set("eo", "1");
+  if (st.nfb) p.set("nf", "1");
+  var rk2 = onKeys(st.recheck); if (rk2.length) p.set("rk", rk2.join("|"));
   if (st.ds) p.set("ds", st.ds);
   if (st.uh !== null) p.set("uh", String(st.uh));
   if (st.u0 !== null) p.set("u0", String(st.u0));
@@ -1492,6 +1622,7 @@ function decodeState(str){
   (p.get("rp") || "").split("|").forEach(function(k){ if (k) st.rest[k.toLowerCase()] = true; });
   (p.get("cp") || "").split("|").forEach(function(k){ if (k) st.cons[k.toLowerCase()] = true; });
   (p.get("pa") || "").split(",").forEach(function(k){ if (/^(total|partial|none|unknown|assumed|na)$/.test(k)) st.pass[k] = true; });
+  (p.get("br") || "").split("|").forEach(function(k){ if (k) st.reason[k] = true; });
   (p.get("use") || "").split(",").forEach(function(k){ if (k) st.use[k] = true; });
   (p.get("pot") || "").split(",").forEach(function(k){ if (k) st.pot[k] = true; });
   var sp = p.get("sp"); if (sp && /^(2|5|10|older10|none)$/.test(sp)) st.sPreset = sp;
@@ -1499,6 +1630,9 @@ function decodeState(str){
   var sto = parseDate(p.get("sto")); if (sto !== null) st.sTo = sto + 864e5 - 1;
   st.fMin = num("fmin"); st.fMax = num("fmax");
   st.nat = p.get("nn") === "1";
+  st.eofu = p.get("eo") === "1";
+  st.nfb = p.get("nf") === "1";
+  (p.get("rk") || "").split("|").forEach(function(k){ if (k) st.recheck[k] = true; });
   var dsv = p.get("ds"); if (dsv === "none" || dsv === "some") st.ds = dsv;
   st.uh = num("uh"); st.u0 = num("u0");
   (p.get("sb") || "").split("|").forEach(function(k){ if (k) st.sb[k] = true; });
@@ -1556,7 +1690,7 @@ function csvOf(list, st){
   function q(v){ v = (v === null || v === undefined) ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   var lines = [labels.map(q).join(",")];
   list.forEach(function(it){
-    lines.push(keys.map(function(k){ return k === "id" ? q(it.id) : (k === "rank" ? q(it.rank) : (k === "pass_class" ? q(passClassP(it.p)) : q(it.p[k]))); }).concat(st ? [q(fsum)] : []).join(","));
+    lines.push(keys.map(function(k){ return k === "id" ? q(it.id) : (k === "rank" ? q(it.rank) : (k === "pass_class" ? q(passClassP(it.p)) : q(CRIT_KEYS[k] && isNoMeasure(it.p[k]) ? "" : it.p[k]))); }).concat(st ? [q(fsum)] : []).join(","));
   });
   return lines.join("\r\n");
 }
@@ -1591,7 +1725,13 @@ function passShortP(p){
   return passShort(p.pass_pct);
 }
 function passShort(v){ return isNum(v) ? (v <= 0 ? "Total" : (v >= 100 ? "Not a barrier" : "Partial")) + " (" + v + "%)" : "n/a"; }
+/* WDFW writes -99.99 (or -999.99) when a measurement was not taken */
+var CRIT_KEYS = { wsdrop_m:1, slope_pct:1, velocity_ms:1, depth_m:1, height_m:1, plunge_m:1 };
+function isNoMeasure(v){ return typeof v === "number" && isFinite(v) && v <= -99; }
 function fieldVal(f, p){
+  if (f[0] === "recheck" && typeof p.recheck === "string" && p.recheck) return p.recheck.split(/\s*,\s*/).filter(Boolean).map(rkLabel).join(", ");
+  if (CRIT_KEYS[f[0]] && isNoMeasure(p[f[0]])) return "N/A";
+  if (f[0] === "fish_use") return p.fish_use ? p.fish_use + (p.fish_use_crit ? " (" + p.fish_use_crit + ")" : "") : (p.fish_use_crit ? "Not recorded (" + p.fish_use_crit + ")" : null);
   if (f[0] === "pass_pct") return (isNum(p.pass_pct) || p.pass_note) ? passTextP(p) : null;
   return fmt(p[f[0]], f[2]);
 }
@@ -1669,23 +1809,69 @@ function habitatTabHtml(it){
   h += '<div class="hbtns"><button type="button" class="btn" data-showreach="1">Zoom to this reach</button>' + link + "</div>";
   return h + '<p class="rnote">From the WRIA 14 freshwater prioritization tool, by reach.</p>';
 }
+/* the WDFW barrier criteria, measured at the culvert with the best value at the site. The one WDFW lists as the barrier reason is highlighted */
+var CRITERIA = [["WS Drop", "WS Drop (m)", "wsdrop_m", "Level A"], ["Slope", "Slope (%)", "slope_pct", "Level A"],
+                ["Velocity", "Velocity (m/s)", "velocity_ms", "Level B"], ["Depth", "Depth (m)", "depth_m", "Level B"],
+                ["Height", "Structure height (m)", "height_m", ""], ["Plunge", "Plunge pool depth (m)", "plunge_m", ""]];
+function criteriaHtml(p){
+  var rows = "", hit = false;
+  var anyVal = CRITERIA.some(function(c){ var x = p[c[2]]; return isNum(x) && !isNoMeasure(x); });
+  var isCulv = /culvert/i.test(String(p.ftype || ""));
+  var lvA = /level\s*a/i.test(String(p.survey_method || "")), lvB = /level\s*b/i.test(String(p.survey_method || ""));
+  CRITERIA.forEach(function(c){
+    var raw = p[c[2]], missing = (raw === null || raw === undefined || raw === "");
+    var expected = (c[3] === "Level A" && (lvA || lvB || (isCulv && anyVal))) || (c[3] === "Level B" && lvB);   // a Level B survey also reports depth and velocity
+    var na = isNoMeasure(raw) || (missing && expected);
+    var v = na ? "N/A" : fmt(raw, 2);
+    if (v === null || v === undefined || v === "") return;
+    var on = String(p.barrier_reason || "").toLowerCase() === c[0].toLowerCase();
+    if (on) hit = true;
+    var lv = /level/i.test(p.survey_method || "") ? c[3] : "";      // culvert surveys are Level A or B. Dams, natural barriers and fishways have no level
+    rows += '<div class="drow' + (on ? " hit" : "") + '"><span class="k">' + esc(c[1]) + (lv ? ' <span class="lvl">' + lv + '</span>' : "") + '</span><span class="v' + (na ? " nodata" : "") + '">' + esc(v) + "</span></div>";
+  });
+  if (!rows) return "";
+  var nc = Number(p.culverts) > 1 ? "Lowest WS Drop and slope of " + Number(p.culverts) + " culverts." : "";
+  var note = nc;      // the highlighted row needs no explanation: the Passability row above names the same reason
+  return '<div class="csub">Barrier criteria</div>' + (note ? '<p class="lnote" style="margin:2px 0 6px;font-size:.76rem;line-height:1.35;color:var(--muted)">' + esc(note) + "</p>" : "") + rows + '<div class="csub">Survey</div>';   // sits inside the WDFW survey section
+}
+/* the natural barrier form: what kind of feature it is and how much of the passage it blocks */
+function naturalHtml(p){
+  var rows = detailRows(p, ["nat_type", "blockage"], [], { nat_type:"Type", blockage:"Blockage" });
+  return rows ? '<section class="dsec"><h4>Natural barrier (WDFW report)</h4>' + rows + "</section>" : "";
+}
 function overviewHtml(it, conn){
   var p = it.p, h = scoreCardHtml(it), missing = [];
   var why = whySentence(p);
   h += '<p class="why">' + (why ? esc(why) + " " : "") + '<button type="button" class="linkbtn" data-go="score">View Score Breakdown</button></p>';
   if (it.natural) h += '<p class="infobox"><b>Natural barrier.</b> Not human made, so it may not be a feasible project candidate. It is scored for reference but not ranked.' + (it.p.pass_note === "assumed" ? " Unknown passabilities are modeled as 33%." : "") + "</p>";
+  if (it.nfb) h += '<p class="infobox"><b>On a Non-Fish Bearing stream (WDFW).</b> WDFW lists this site as having no fish use potential. It is scored for reference but not ranked.</p>';
+  if (it.eofu) h += '<p class="infobox"><b>End of Fish Use.</b> After reading the WDFW site report, SPSSEG staff flagged this site as where fish use ends. This is a flag only. It does not change the score, the habitat counts or the distances shown here.' + (it.p.form_url ? ' <a href="' + esc(it.p.form_url) + '" target="_blank" rel="noopener">Open the WDFW report</a>.' : '') + '</p>';
   if (it.snap === "poc_nearest") h += '<p class="warnbox"><b>Location not checked.</b> This barrier was placed on the nearest stream line without review. Its upstream and downstream results may be wrong.</p>';
   if (conn) h += '<div class="glance2"><button type="button" class="gtile" data-go="network"><span class="gt">' + symSvg("ups") + ' Upstream</span><b>' + miles(conn.upMi) + '</b><span class="s">' + plural(conn.upBarriers.length, "other barrier", "other barriers") + "</span></button>" +
     '<button type="button" class="gtile" data-go="network"><span class="gt">' + symSvg("dns") + ' Downstream</span><b>' + miles(conn.dnMi) + '</b><span class="s">' + plural(conn.dnBarriers.length, "barrier", "barriers") + "</span></button></div>";
-  var site = detailRows(p, ["ftype", "owner", "pass_pct", "survey_date", "snap_status", "road_fill"], missing, OV_LABELS) + (p.watershed ? detailRows(p, ["watershed"], [], OV_LABELS) : "");
-  if (site) h += '<section class="dsec"><h4>Site</h4>' + site + "</section>";
-  var sp = detailRows(p, ["pot_species"], missing, null);
-  if (sp) h += '<section class="dsec"><h4>Species</h4>' + sp + "</section>";
+  var pk = passKeyP(p), both = isNum(p.pass_pct) && p.barrier_reason && (pk === "total" || pk === "partial");   // one row: Partial Barrier (Depth, 33% Passable)
+  var fu = detailRows(p, ["fish_use"], [], OV_LABELS);
+  var site = detailRows(p, ["ftype", "owner"], [], OV_LABELS)
+    + (both ? '<div class="drow"><span class="k">Passability</span><span class="v">' + esc(passClass(p.pass_pct) + " (" + p.barrier_reason + ", " + p.pass_pct + "%\u00a0Passable)") + "</span></div>"
+            : detailRows(p, ["pass_pct", "barrier_reason"], [], OV_LABELS))
+    + (fu || '<div class="drow"><span class="k">Fish use</span><span class="v">Not recorded</span></div>')
+    + (p.watershed && !it.reach ? detailRows(p, ["watershed"], [], OV_LABELS) : "");   // the habitat section below names the reach and its watershed
+  h += '<section class="dsec"><h4>Site</h4>' + site + "</section>";
+  h += naturalHtml(p);
+  // when and how well the site was looked at: closed by default, the survey year stays visible
+  var sd = fieldVal(fieldByKey("survey_date"), p), yr = sd && /^\d{4}/.test(sd) ? sd.slice(0, 4) : null;
+  var svy = criteriaHtml(p) + detailRows(p, ["survey_method"], [], OV_LABELS)
+    + (sd ? detailRows(p, ["survey_date"], [], OV_LABELS) : '<div class="drow"><span class="k">Last surveyed</span><span class="v">Not recorded</span></div>')
+    + detailRows(p, ["recheck", "road_fill"], [], OV_LABELS);
+  h += '<details class="dsec svy"><summary><span>WDFW survey</span><span class="svs">' + (yr ? "Surveyed " + esc(yr) : "No survey date") + '<i class="chev" aria-hidden="true"></i></span></summary>' + svy + "</details>";
+  // species first, then the reach and its habitat strategy priorities
+  var sp = detailRows(p, ["pot_species"], [], null), tp = "";
   if (it.reach){
-    var rr = it.reach, tp = habRow("Reach", rr.reach) + habLevel("Restoration priority", rr.rest, "rest") + habLevel("Conservation priority", rr.prot, "cons");
-    if (tp) h += '<section class="dsec"><h4>Habitat strategy</h4>' + tp + '<p class="why" style="margin:6px 0 0"><button type="button" class="linkbtn" data-go="habitat">More about this reach</button></p></section>';
+    var rr = it.reach;
+    tp = habRow("Reach", rr.reach) + habLevel("Restoration priority", rr.rest, "rest") + habLevel("Conservation priority", rr.prot, "cons");
+    if (tp) tp += '<p class="why" style="margin:6px 0 0"><button type="button" class="linkbtn" data-go="habitat">More about this reach</button></p>';
   }
-  if (missing.length) h += '<p class="note dmiss"><b>Not available:</b> ' + esc(missing.join(", ")) + ".</p>";
+  if (sp || tp) h += '<section class="dsec"><h4>Habitat</h4>' + sp + tp + "</section>";
   return h;
 }
 function connListHtml(conn, dir){
@@ -1785,7 +1971,7 @@ function speciesTableHtml(p){
   return '<table class="stab"><thead><tr><th scope="col">Species</th><th scope="col">Fish use (SWIFD)</th><th scope="col" class="r">Upstream habitat</th></tr></thead><tbody>' +
     rows.map(function(r){ return "<tr><th scope=\"row\">" + r.name + "</th><td>" + r.use + '</td><td class="r">' + r.hab + "</td></tr>"; }).join("") + "</tbody></table>";
 }
-var OV_LABELS = { watershed:"Watershed", reach_name:"Reach", reach_ws:"Watershed", rest_pri:"Restoration priority", cons_pri:"Conservation priority", hab_bin:"Existing habitat", reach_pop:"Salmon populations", owner:"Ownership", ftype:"Feature type", survey_date:"Last surveyed", snap_status:"Location check", pass_pct:"Passability", road_fill:"Road fill (ft)" };
+var OV_LABELS = { watershed:"Watershed", reach_name:"Reach", reach_ws:"Watershed", rest_pri:"Restoration priority", cons_pri:"Conservation priority", hab_bin:"Existing habitat", reach_pop:"Salmon populations", owner:"Ownership", ftype:"Feature type", survey_date:"Last surveyed", snap_status:"Location check", pass_pct:"Passability", barrier_reason:"Barrier reason", fish_use:"Fish use", road_fill:"Road fill (ft)", recheck:"WDFW recheck flag", survey_method:"Survey method", blockage:"Blockage (WDFW)", nat_type:"Natural barrier type", slope_pct:"Slope (%)", wsdrop_m:"WS Drop (m)", velocity_ms:"Velocity (m/s)", depth_m:"Depth (m)", height_m:"Structure height (m)", plunge_m:"Plunge pool depth (m)" };
 function detailRows(p, keys, missing, labels){
   return keys.map(function(k){
     var f = fieldByKey(k), v = fieldVal(f, p), label = (labels && labels[k]) || f[1];
@@ -1839,7 +2025,8 @@ function detailHtml(it, conn, hasNetwork, reportUrl, o){
          tabPanel("score", tab !== "score", scoreTabHtml(it)) +
          tabPanel("network", tab !== "network", networkHtml(conn, hasNetwork, o)) +
          (habPolys.length ? tabPanel("habitat", tab !== "habitat", habitatTabHtml(it)) : "") +
-         tabPanel("whatif", tab !== "whatif", '<div id="whatifBody"></div>');
+         tabPanel("whatif", tab !== "whatif", '<div id="whatifBody"></div>') +
+         tabPanel("notes", tab !== "notes", '<div id="notesBody"></div>');
 }
 
 function psLim(f){
@@ -1890,7 +2077,7 @@ function psDetails(p){
   var sp = speciesRows(p);
   var table = sp.length ? '<table class="ps-sp"><thead><tr><th>Species</th><th>Fish use</th><th class="r">Habitat</th></tr></thead><tbody>' +
     sp.map(function(r){ return "<tr><td>" + r.name + "</td><td>" + r.use + '</td><td class="r">' + r.hab + "</td></tr>"; }).join("") + "</tbody></table>" : "";
-  return '<div class="ps-det"><div class="ps-col"><h3>Site</h3>' + psRows(p, ["trib", "owner", "ftype", "survey_date", "snap_status", "pass_pct", "road_fill", "reach_name", "rest_pri", "cons_pri"]) + "</div>" +
+  return '<div class="ps-det"><div class="ps-col"><h3>Site</h3>' + psRows(p, ["trib", "owner", "ftype", "survey_date", "snap_status", "pass_pct", "barrier_reason", "fish_use", "road_fill", "reach_name", "rest_pri", "cons_pri"]) + "</div>" +
     '<div class="ps-col"><h3>Species</h3>' + psRows(p, ["pot_species", "species"]) + table + "</div>" +
     '<div class="ps-col"><h3>Habitat and conditions</h3>' + psRows(p, ["n_species", "us_dist", "us_dist_0pass", "road_density", "wq_303d", "temp", "temp_2040", "canopy", "flood_pct", "flow_pct"]) + "</div></div>";
 }
@@ -1913,7 +2100,7 @@ function printHtml(it, conn, meta, url, demo, reportUrl){
   else if (meta && meta.draft) h += '<div class="ps-demo">Draft results: some barrier locations have not been checked.' + (it.snap === "poc_nearest" ? " This barrier was placed on the nearest stream line without review." : "") + "</div>";
   h += '<div class="ps-head"><div><img class="ps-logo" src="img/spsseg_logo_horizontal.png" alt="South Puget Sound Salmon Enhancement Group" onerror="this.style.display=\'none\'">' +
        "<h1>Barrier " + esc(it.id) + "</h1><p>" + esc(sub) + "</p>" +
-       (it.natural ? '<p class="ps-nat">Natural barrier. It may not be a project candidate.</p>' : "") + "</div>" +
+       (it.natural ? '<p class="ps-nat">Natural barrier. It may not be a project candidate.</p>' : "") + (it.nfb ? '<p class="ps-nat">On a Non-Fish Bearing stream (WDFW). Not ranked.</p>' : "") + (it.eofu ? '<p class="ps-nat">End of Fish Use (staff reading of the WDFW report). Flag only, not part of the score.</p>' : "") + "</div>" +
        '<div class="ps-score"><div class="big">' + (total === null ? "No score" : total) + '</div><div class="ps-sm"><div>of ' + CONFIG.maxScore + " points</div><div><b>" + rankOfText(it) +
        '</b></div><div><span class="swatch" style="display:inline-block;vertical-align:-1pt;background:' + it.tier.color + '"></span> ' + esc(it.tier.label) + "</div></div></div></div>";
   h += '<div class="ps-map" id="psMap"></div>';
@@ -2360,11 +2547,53 @@ function toggleEdh(on, box){
     if (box.checked) edhLayer.addTo(map);
   });
 }
+/* repaired sites: WDFW sites with a barrier repair recorded and no longer scored. A muted reference layer, loaded when the chip is turned on. */
+var repPromise = null, repLayer = null, repCount = 0;
+function repPopup(p){
+  var rows = [["Repair", p.type], ["Year", p.year], ["WDFW passability", p.pass], ["Stream", p.stream ? p.stream + (p.trib ? ", tributary to " + p.trib : "") : (p.trib ? "Tributary to " + p.trib : "")]];
+  return "<b>" + esc(p.id) + '</b><br><span class="tsub">Repaired site. Not scored or ranked.</span>' + rows.filter(function(r){ return r[1]; }).map(function(r){
+    return "<br><b>" + esc(r[0]) + ":</b> " + esc(r[1]);
+  }).join("") + (p.form_url && /^https?:\/\//.test(p.form_url) ? '<br><a href="' + esc(p.form_url) + '" target="_blank" rel="noopener">WDFW report</a>' : "");
+}
+function toggleRepaired(on, box){
+  if (!on){ if (repLayer) map.removeLayer(repLayer); renderLegend(); return; }
+  if (!repPromise) repPromise = getJson(CONFIG.repairedUrl).catch(function(){ return null; });
+  repPromise.then(function(g){
+    if (!g || !g.features || !g.features.length){
+      box.checked = false; box.disabled = true;
+      box.nextSibling.textContent += " (not published yet)";
+      updateCounts();
+      return;
+    }
+    if (!repLayer){
+      repCount = g.features.length;
+      repLayer = L.geoJSON(g, {
+        pane:"ref",
+        pointToLayer:function(f, ll){ return L.circleMarker(ll, { pane:"ref", renderer:swCanvas, radius:5, weight:1.5, color:"#fff", fillColor:"#7d8a93", fillOpacity:.9 }); },
+        onEachFeature:function(f, l){ l.bindPopup(repPopup(f.properties || {})); }
+      });
+    }
+    if (box.checked) repLayer.addTo(map);
+    renderLegend();
+  });
+}
 /* areas for review: polygons the group is asked to decide on. Shown on by default when the file is published. */
 var reviewLayer = null, reviewCount = 0;
+/* open areas are drawn by urgency (High, Medium, Low), solid. Areas with no urgency given keep the orange dashed look and decided areas are gray */
+var RV_URG = {
+  high:   { label:"High",   color:"#d9480f", weight:3,   fillOpacity:0.28 },
+  medium: { label:"Medium", color:"#f59f00", weight:2.5, fillOpacity:0.20 },
+  low:    { label:"Low",    color:"#8aa4bf", weight:2,   fillOpacity:0.12 }
+};
+function rvStyle(p){
+  if (String(p.status || "").toLowerCase() === "decided") return { color:"#6b7280", weight:2, dashArray:"6 4", fillColor:"#6b7280", fillOpacity:0.12 };
+  var u = RV_URG[String(p.urgency || "").trim().toLowerCase()];
+  if (u) return { color:u.color, weight:u.weight, fillColor:u.color, fillOpacity:u.fillOpacity };
+  return { color:"#e8590c", weight:2, dashArray:"6 4", fillColor:"#e8590c", fillOpacity:0.18 };
+}
 function reviewPopup(p){
   var ids = String(p.barriers || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
-  var h = '<div class="rv"><b>' + esc(p.title || "Area for review") + "</b>" + (String(p.status || "").toLowerCase() === "decided" ? ' <span class="ntag">Decided</span>' : "");
+  var h = '<div class="rv"><b>' + esc(p.title || "Area for review") + "</b>" + (String(p.status || "").toLowerCase() === "decided" ? ' <span class="ntag">Decided</span>' : "") + (p.urgency && String(p.status || "").toLowerCase() !== "decided" ? ' <span class="ntag">' + esc(p.urgency) + "</span>" : "") + (p.category ? ' <span class="ntag">' + esc(p.category) + "</span>" : "");
   if (p.question) h += "<p>" + esc(p.question) + "</p>";
   if (p.details) h += '<p class="lnote">' + esc(p.details) + "</p>";
   if (ids.length) h += '<p class="lnote">Barriers affected</p><p>' + ids.map(function(id){ return '<button type="button" class="linkbtn" data-bid="' + esc(id) + '">' + esc(id) + "</button>"; }).join(" ") + "</p>";
@@ -2380,10 +2609,7 @@ function initReview(box, lab){
     if (!g || !g.features || !g.features.length) return;
     reviewLayer = L.geoJSON(g, {
       pane:"review", renderer:L.svg({ pane:"review" }),
-      style:function(f){
-        var done = String((f.properties || {}).status || "").toLowerCase() === "decided", c = done ? "#6b7280" : "#e8590c";
-        return { color:c, weight:2, dashArray:"6 4", fillColor:c, fillOpacity:0.18 };
-      },
+      style:function(f){ return rvStyle(f.properties || {}); },
       onEachFeature:function(f, l){
         l.bindPopup(reviewPopup(f.properties || {}), { maxWidth:320 });
         l.on("popupopen", function(e){
@@ -2451,9 +2677,24 @@ function renderLegend(){
       return '<div class="lg"><span class="key" style="border-color:' + t.color + '"></span><span>' + esc(t.name) + (t.n ? " (" + t.n + ")" : "") + "</span></div>";
     }).join("") + "</div>";
   }
+  var rpc = $("ref_repaired");
+  if (rpc && rpc.checked && repCount){
+    h += '<div class="pg"><div class="pgh">Repaired sites (WDFW)</div><div class="lg"><span class="key" style="border-radius:50%;background:#7d8a93;border-color:#fff"></span><span>WDFW site with a repair recorded, not scored (' + repCount + ')</span></div><p class="lnote">Click a site for the repair type and year.</p></div>';
+  }
   var rv = $("ref_review");
   if (rv && rv.checked && reviewCount){
-    h += '<div class="pg"><div class="pgh">Areas for review</div><div class="lg"><span class="key" style="border-top:4px dashed #e8590c"></span><span>Area the group is asked to review (' + reviewCount + ')</span></div><p class="lnote">Click an area to read the question and select the barriers it affects.</p></div>';
+    var rvn = { high:0, medium:0, low:0, none:0, done:0 };
+    if (reviewLayer) reviewLayer.eachLayer(function(l){
+      var p = (l.feature || {}).properties || {}, u = String(p.urgency || "").trim().toLowerCase();
+      if (String(p.status || "").toLowerCase() === "decided") rvn.done++; else if (RV_URG[u]) rvn[u]++; else rvn.none++;
+    });
+    var rvRows = "";
+    ["high", "medium", "low"].forEach(function(k){
+      if (rvn[k]) rvRows += '<div class="lg"><span class="key" style="border-top:' + (RV_URG[k].weight + 1) + 'px solid ' + RV_URG[k].color + '"></span><span>' + RV_URG[k].label + ' urgency (' + rvn[k] + ')</span></div>';
+    });
+    if (rvn.none) rvRows += '<div class="lg"><span class="key" style="border-top:3px dashed #e8590c"></span><span>' + (rvRows ? "No urgency given" : "Area the group is asked to review") + ' (' + rvn.none + ')</span></div>';
+    if (rvn.done) rvRows += '<div class="lg"><span class="key" style="border-top:3px dashed #6b7280"></span><span>Decided (' + rvn.done + ')</span></div>';
+    h += '<div class="pg"><div class="pgh">Areas for review</div>' + rvRows + '<p class="lnote">Click an area to read the question and select the barriers it affects.</p></div>';
   }
   if (selected) h += symbolsHtml();
   box.innerHTML = h || '<p class="lnote">Turn on a layer, or click a barrier, to see its legend here.</p>';
@@ -2465,7 +2706,11 @@ function rvLayers(){
   if (reviewLayer) reviewLayer.eachLayer(function(l){ rvList.push(l); });
   function done(l){ return String(((l.feature || {}).properties || {}).status || "").toLowerCase() === "decided" ? 1 : 0; }
   function title(l){ return String(((l.feature || {}).properties || {}).title || ""); }
-  rvList.sort(function(a, b){ return (done(a) - done(b)) || title(a).localeCompare(title(b), undefined, { numeric:true }); });
+  function aid(l){ return String(((l.feature || {}).properties || {}).id || ""); }
+  function cat(l){ var c = String(((l.feature || {}).properties || {}).category || "").trim().toLowerCase(); return !c ? "~" : (c === "other" ? "~~" : c); }   // none and Other sort last
+  // open areas first, then the most urgent (Critical, High, Medium, Low, none given), then the category so kinds stay together, then the area ID, then the title
+  function urg(l){ var i = ["critical", "high", "medium", "low"].indexOf(String(((l.feature || {}).properties || {}).urgency || "").trim().toLowerCase()); return i < 0 ? 4 : i; }
+  rvList.sort(function(a, b){ return (done(a) - done(b)) || (urg(a) - urg(b)) || cat(a).localeCompare(cat(b)) || aid(a).localeCompare(aid(b), undefined, { numeric:true }) || title(a).localeCompare(title(b), undefined, { numeric:true }); });
   return rvList;
 }
 function updateRvStep(){
@@ -2786,7 +3031,13 @@ map.on("click", function(e){
       if (d < bd){ bd = d; best = it; }
     });
     if (best){ map.closePopup(); selectItem(best, { from:"map" }); }
-    else geoClick(e.latlng);
+    else {
+      if (isPhone()){
+        if (!$("layersPop").hidden) toggleLayers(false);                       // a tap on the empty map closes Map options
+        else { var an = activeSheet(); if (sheets[an].state !== "peek") applySheet(an, "peek", true); }   // or lowers the open panel so the map shows
+      }
+      geoClick(e.latlng);
+    }
     return;
   }
   if (mMode === "stream") streamClick(e.latlng);
@@ -3298,7 +3549,7 @@ function printSelected(){
 window.addEventListener("afterprint", cleanupPrint);
 API.preparePrint = preparePrint;
 function setTab(name){
-  if (["overview", "score", "habitat", "network", "whatif"].indexOf(name) < 0 || (name === "habitat" && $("tabbtn-habitat").hidden)) name = "overview";
+  if (["overview", "score", "habitat", "network", "whatif", "notes"].indexOf(name) < 0 || (name === "habitat" && $("tabbtn-habitat").hidden)) name = "overview";
   detailTab = name;
   if (name !== "score" && typeof closeFly === "function") closeFly();
   document.querySelectorAll("#dTabs .tab").forEach(function(b){
@@ -3307,6 +3558,9 @@ function setTab(name){
   });
   document.querySelectorAll("#dBody .tabpanel").forEach(function(pn){ pn.hidden = pn.id !== "tab-" + name; });
   if (name === "whatif") renderWhatIf();
+  if (name === "notes") notesRender();
+  var curTab = $("tabbtn-" + name); if (curTab && curTab.scrollIntoView) { try { curTab.scrollIntoView({ block:"nearest", inline:"nearest" }); } catch (e) {} }
+  notesCount();
   syncHabitatTab();
 }
 function renderWhatIf(){
@@ -3343,6 +3597,7 @@ $("dFoot").addEventListener("click", function(ev){
 var hintShown = false;
 function selectItem(it, opt){
   opt = opt || {};
+  if (selected !== it) notesEdit = null;
   selected = it;
   conn = (net && hasNet(it)) ? connected(net, it) : null;
   accNow = accessReaches(conn);
@@ -3481,7 +3736,7 @@ function drawMarkers(){
   markerById = {};
   var order = filtered.slice().sort(function(a, b){ return a.pct - b.pct; });
   order.forEach(function(it){
-    var m = L.circleMarker(it.ll, { renderer:canvas, radius:it.tier.radius, fillColor:it.tier.color, fillOpacity:0.95, color:"#16212b", weight:outlineW() });
+    var m = L.circleMarker(it.ll, { renderer:canvas, radius:it.tier.radius, fillColor:it.tier.color, fillOpacity:0.95, color:it.eofu ? "#6a1b9a" : "#16212b", weight:it.eofu ? 3 : outlineW() });
     m.on("click", function(e){ if (measuring) return; L.DomEvent.stop(e); selectItem(it, { from:"map" }); });
     m.bindTooltip(tipHtml(it.id, rankShort(it) + ", score " + (isNum(it.p.total) ? it.p.total : "n/a")), { direction:"top" });
     barrierLayer.addLayer(m);
@@ -3493,6 +3748,11 @@ function scoreBg(it){
   var f = isNum(it.p.total) ? Math.max(0, Math.min(1, it.p.total / CONFIG.maxScore)) : 0;
   return "linear-gradient(90deg,#d2ebf3 " + Math.round(f * 100) + "%,#f3f6f8 " + Math.round(f * 100) + "%)";
 }
+function emptyListText(){
+  var both = slOnly && typeof notesOnly !== "undefined" && notesOnly;
+  if (both && !items.some(function(it){ return shortlist[it.id] && notes[it.id] && notes[it.id].length; })) return "None of your saved barriers have notes.";
+  return "No barriers match these filters.";
+}
 function drawList(){
   var ul = $("list"); ul.innerHTML = "";
   if (!filtered.length){
@@ -3503,7 +3763,7 @@ function drawList(){
         '<button type="button" class="linkbtn" data-golast="1">Show its last location</button></li>';
       return;
     }
-    ul.innerHTML = '<li class="empty">No barriers match these filters.</li>'; return;
+    ul.innerHTML = '<li class="empty">' + esc(emptyListText()) + "</li>"; return;
   }
   var frag = document.createDocumentFragment();
   orderItems(filtered, listMode).forEach(function(it){
@@ -3511,7 +3771,7 @@ function drawList(){
     var sub = [it.p.stream || "Unnamed", it.p.trib ? "tributary to " + it.p.trib : ""].filter(Boolean).join(", ");
     if (listMode === "newest" || listMode === "oldest") sub = (it.p.survey_date ? "Surveyed " + it.p.survey_date : "No survey date") + ". " + sub;
     li.innerHTML = '<button type="button" class="item" data-id="' + esc(it.id) + '"' + (selected && selected.id === it.id ? ' aria-current="true"' : "") + ">" +
-      '<span class="rk"><span class="sr">Rank </span>' + (it.ranked ? it.rank : '<span title="Not ranked">\u2013</span>') + '</span><span class="nm">' + esc(it.id) + (it.natural ? ' <span class="ntag">Natural<span class="sr"> barrier</span></span>' : "") + changeTag(it) + "</span>" +
+      '<span class="rk"><span class="sr">Rank </span>' + (it.ranked ? it.rank : '<span title="Not ranked">\u2013</span>') + '</span><span class="nm">' + esc(it.id) + noteMarkHtml(it.id) + (it.natural ? ' <span class="ntag">Natural<span class="sr"> barrier</span></span>' : "") + (it.nfb ? ' <span class="ntag" title="Non-Fish Bearing">NFB<span class="sr"> (Non-Fish Bearing)</span></span>' : "") + (it.eofu ? ' <span class="ntag">End of Fish Use</span>' : "") + changeTag(it) + "</span>" +
       '<span class="sc" style="background:' + scoreBg(it) + '"><span class="swatch" style="background:' + it.tier.color + '" title="' + esc(it.tier.label) + '"></span><span class="sr">' + esc(it.tier.label) + ", score </span>" + (isNum(it.p.total) ? it.p.total : "n/a") + "</span>" +
       '<span class="sub">' + esc(sub) + "</span></button>" + starBtnHtml(it);
     frag.appendChild(li);
@@ -3595,17 +3855,18 @@ var refreshTimer = null;
 function refresh(){
   filtered = applyFilters(items, st);
   if (slOnly) filtered = filtered.filter(function(it){ return shortlist[it.id]; });
+  if (typeof notesOnly !== "undefined" && notesOnly) filtered = filtered.filter(function(it){ return notes[it.id] && notes[it.id].length; });
   var n = filtered.length;
   $("count").textContent = n + " of " + items.length + " barriers";
   var nf = activeFilterCount(st);
   $("fCount").hidden = !nf; $("fCount").textContent = nf;
   $("sheetDone").textContent = n === 1 ? "Show 1 barrier" : "Show " + n + " barriers";
-  drawChips(); updateGroupSummaries(); drawMarkers(); drawList(); updateStepper(); slSync();
+  drawChips(); updateGroupSummaries(); drawMarkers(); drawList(); updateStepper(); slSync(); if (typeof notesMarksSync === "function" && typeof notes !== "undefined") notesMarksSync();
   if (!$("drawer").hidden) drawTable();
   writeHash();
 }
 function refreshSoon(){ clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 120); }
-var FG_MAP = { tier:"tier", score:"score", pass:"pass", own:"own", survey:"survey", dates:"survey", pot:"sp", use:"sp", fill:"ftype", ftype:"ftype", ws:"area", rc:"hab", rest:"hab", cons:"hab", ds:"net", uh:"net", u0:"net", nat:"ftype", sb:"area" };
+var FG_MAP = { tier:"tier", score:"score", pass:"pass", reason:"pass", own:"own", survey:"survey", dates:"survey", pot:"sp", use:"sp", fill:"ftype", ftype:"ftype", ws:"area", rc:"hab", rest:"hab", cons:"hab", ds:"net", uh:"net", u0:"net", nat:"ftype", eofu:"ftype", nfb:"ftype", recheck:"survey", sb:"area" };
 function chipValue(c){ return c.label.replace(/^[^:]*:\s*/, "").replace(/^(Score|Road fill|Surveyed)\s+/, ""); }
 function updateGroupSummaries(){
   var by = {};
@@ -3620,6 +3881,11 @@ function drawChips(){
     sc.innerHTML = "<span>Saved only</span>" + '<button type="button" data-chip="shortlist" aria-label="Remove filter: Saved only"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
     box.appendChild(sc);
   }
+  if (typeof notesOnly !== "undefined" && notesOnly){
+    var nc = document.createElement("span"); nc.className = "fchip";
+    nc.innerHTML = "<span>Has notes</span>" + '<button type="button" data-chip="notes" aria-label="Remove filter: Has notes"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
+    box.appendChild(nc);
+  }
   chips.forEach(function(c){
     var el = document.createElement("span"); el.className = "fchip";
     el.innerHTML = "<span>" + esc(c.label) + '</span><button type="button" data-chip="' + c.key + '" aria-label="Remove filter: ' + esc(c.label) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
@@ -3633,8 +3899,9 @@ function drawChips(){
 function clearFilter(key){
   var d = defaultFilters();
   if (key === "shortlist" || key === "all") slOnly = false;
+  if (key === "notes" || key === "all") notesOnly = false;
   if (key === "all") st = d;
-  else if (key === "shortlist") {}
+  else if (key === "shortlist" || key === "notes") {}
   else if (key === "tier") st.tiers = d.tiers;
   else if (key === "score"){ st.min = null; st.max = null; }
   else if (key === "own") st.ownersOff = {};
@@ -3647,9 +3914,13 @@ function clearFilter(key){
   else if (key === "uh") st.uh = null;
   else if (key === "u0") st.u0 = null;
   else if (key === "nat") st.nat = false;
+  else if (key === "eofu") st.eofu = false;
+  else if (key === "nfb") st.nfb = false;
+  else if (key === "recheck") st.recheck = {};
   else if (key === "sb") st.sb = {};
   else if (key === "ftype") st.ftypes = {};
   else if (key === "pass") st.pass = {};
+  else if (key === "reason") st.reason = {};
   else if (key === "ws") st.ws = {};
   else if (key === "rc") st.rc = {};
   else if (key === "rest") st.rest = {};
@@ -3666,6 +3937,7 @@ function syncUi(){
   $("smin").value = st.min === null ? "" : st.min; $("smax").value = st.max === null ? "" : st.max;
   renderFtChips(); renderFtList(); syncHist();
   document.querySelectorAll("#passBox input").forEach(function(i){ i.checked = !!st.pass[i.dataset.key]; });
+  renderBrList(); renderBrChips();
   document.querySelectorAll("#wsBox input").forEach(function(i){ i.checked = !!st.ws[i.dataset.key]; });
   document.querySelectorAll("#restBox input").forEach(function(i){ i.checked = !!st.rest[i.dataset.key]; });
   document.querySelectorAll("#consBox input").forEach(function(i){ i.checked = !!st.cons[i.dataset.key]; });
@@ -3673,6 +3945,9 @@ function syncUi(){
   $("sFrom").value = st.sFrom === null ? "" : isoOf(st.sFrom); $("sTo").value = st.sTo === null ? "" : isoOf(st.sTo);
   $("fMin").value = st.fMin === null ? "" : st.fMin; $("fMax").value = st.fMax === null ? "" : st.fMax;
   $("hideNat").checked = !!st.nat;
+  $("onlyEofu").checked = !!st.eofu;
+  $("onlyNfb").checked = !!st.nfb;
+  renderRkList(); renderRkChips();
   document.querySelectorAll('input[name="dsOpt"]').forEach(function(r){ r.checked = r.value === st.ds; });
   $("uhMin").value = st.uh === null ? "" : st.uh; $("u0Min").value = st.u0 === null ? "" : st.u0;
   document.querySelectorAll("#sbBox input").forEach(function(i){ i.checked = !!st.sb[i.dataset.key]; });
@@ -3703,6 +3978,24 @@ function buildFilterUi(){
   PASS_OPTIONS.filter(function(o){ return pcount[o[0]] > 0; }).forEach(function(o){
     chkRow($("passBox"), o[0], "<span>" + esc(o[1]) + "</span>", pcount[o[0]], false, function(){ st.pass[o[0]] = this.checked; refresh(); });
   });
+  var rcount = {};
+  items.forEach(function(it){ var r = it.p.barrier_reason || NO_REASON; rcount[r] = (rcount[r] || 0) + 1; });
+  var FIXED_REASONS = [["Slope", "Level A"], ["WS Drop", "Level A"], ["Depth", "Level B"], ["Velocity", "Level B"]];
+  var fixedNames = FIXED_REASONS.map(function(f){ return f[0]; });
+  var others = Object.keys(rcount).filter(function(r){ return fixedNames.indexOf(r) < 0; })
+    .sort(function(a, b){ return (a === NO_REASON) - (b === NO_REASON) || rcount[b] - rcount[a]; });
+  $("reasonHead").hidden = Object.keys(rcount).length < 2;
+  $("reasonBox").hidden = Object.keys(rcount).length < 2;
+  brOpts = FIXED_REASONS.map(function(f){ return { key:f[0], tag:f[1], count:rcount[f[0]] || 0 }; })
+    .concat(others.map(function(r){ return { key:r, tag:"", count:rcount[r] }; }));
+  renderBrList(); renderBrChips();
+  var rkc = {};
+  items.forEach(function(it){ recheckTokens(it.p).forEach(function(t){ rkc[t] = (rkc[t] || 0) + 1; }); });
+  var rkOrder = ["Fish Use", "Level A", "Level B", "Level T", "ER", "Photo", "High Tide", "Low Flow", "High Flow", "General"];
+  var rkKeys2 = Object.keys(rkc).sort(function(a, b){ var x = rkOrder.indexOf(a), y = rkOrder.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || rkc[b] - rkc[a]; });
+  $("rcheckBlock").hidden = !rkKeys2.length;
+  rkOpts = rkKeys2.map(function(t){ return { key:t, count:rkc[t] }; });
+  renderRkList(); renderRkChips();
   buildFtCombo(); buildHist(); buildExtraFilters();
   ["chinook","coho","steelhead","chum","cutthroat"].forEach(function(s){
     chkRow($("useBox"), s, "<span>" + s.charAt(0).toUpperCase() + s.slice(1) + "</span>", null, false, function(){ st.use[s] = this.checked; refresh(); });
@@ -3779,6 +4072,128 @@ function histTyped(which){
 });
 $("smin").addEventListener("input", function(){ histInput("min"); });
 $("smax").addEventListener("input", function(){ histInput("max"); });
+
+/* barrier reason: the same kind of combo box. The four measured reasons come first whatever their counts */
+var brOpts = [], brActive = -1;
+function brShown(){
+  var q = $("brInput").value.trim().toLowerCase();
+  return brOpts.filter(function(o){ return !q || o.key.toLowerCase().indexOf(q) !== -1; });
+}
+function renderBrList(){
+  var ul = $("brList"), shown = brShown();
+  ul.innerHTML = "";
+  if (brActive >= shown.length) brActive = shown.length - 1;
+  shown.forEach(function(o, i){
+    var li = document.createElement("li");
+    li.id = "bropt-" + i; li.className = "mc-opt" + (i === brActive ? " act" : ""); li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", String(!!st.reason[o.key])); li.dataset.key = o.key;
+    li.innerHTML = '<span class="mc-check" aria-hidden="true"></span><span class="mc-lab">' + esc(o.key) + (o.tag ? ' <span style="opacity:.65;font-size:.85em">(' + esc(o.tag) + ")</span>" : "") + '</span><span class="n">' + o.count + "</span>";
+    ul.appendChild(li);
+  });
+  if (!shown.length){ var none = document.createElement("li"); none.className = "mc-none"; none.setAttribute("role", "presentation"); none.textContent = "No matching reason"; ul.appendChild(none); }
+  if (brActive >= 0 && !$("brList").hidden) $("brInput").setAttribute("aria-activedescendant", "bropt-" + brActive); else $("brInput").removeAttribute("aria-activedescendant");
+}
+function renderBrChips(){
+  var box = $("brChips"); box.innerHTML = "";
+  onKeys(st.reason).forEach(function(k){
+    var el = document.createElement("span"); el.className = "mc-chip";
+    el.innerHTML = "<span>" + esc(k) + '</span><button type="button" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(k) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
+    box.appendChild(el);
+  });
+}
+function openBr(open){
+  $("brList").hidden = !open; $("brInput").setAttribute("aria-expanded", String(open));
+  if (!open){ brActive = -1; $("brInput").removeAttribute("aria-activedescendant"); } else renderBrList();
+}
+function toggleBr(key){
+  if (st.reason[key]) delete st.reason[key]; else st.reason[key] = true;
+  renderBrList(); renderBrChips(); refresh();
+}
+$("brInput").addEventListener("focus", function(){ openBr(true); });
+$("brInput").addEventListener("click", function(){ openBr(true); });
+$("brInput").addEventListener("input", function(){ brActive = 0; openBr(true); });
+$("brToggle").addEventListener("click", function(){ if ($("brList").hidden){ $("brInput").focus(); openBr(true); } else openBr(false); });
+$("brList").addEventListener("mousedown", function(e){ e.preventDefault(); });
+$("brList").addEventListener("click", function(ev){ var li = ev.target.closest("li[data-key]"); if (li) toggleBr(li.dataset.key); });
+$("brChips").addEventListener("click", function(ev){ var b = ev.target.closest("button[data-rm]"); if (b){ delete st.reason[b.dataset.rm]; renderBrList(); renderBrChips(); refresh(); } });
+$("brInput").addEventListener("keydown", function(e){
+  var shown = brShown();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    if ($("brList").hidden) openBr(true);
+    brActive = shown.length ? (e.key === "ArrowDown" ? (brActive + 1) % shown.length : (brActive <= 0 ? shown.length - 1 : brActive - 1)) : -1;
+    renderBrList();
+    var el = $("bropt-" + brActive); if (el && el.scrollIntoView) el.scrollIntoView({ block:"nearest" });
+  } else if (e.key === "Enter"){
+    if (!$("brList").hidden && shown[brActive]){ e.preventDefault(); toggleBr(shown[brActive].key); }
+  } else if (e.key === "Escape"){
+    if (!$("brList").hidden){ e.preventDefault(); e.stopPropagation(); openBr(false); }
+  } else if (e.key === "Backspace" && !this.value){
+    var ks = onKeys(st.reason); if (ks.length){ delete st.reason[ks[ks.length - 1]]; renderBrList(); renderBrChips(); refresh(); }
+  }
+});
+document.addEventListener("click", function(ev){ if (!ev.target.isConnected) return; if (!$("brList").hidden && !ev.target.closest("#brCombo")) openBr(false); });
+
+/* WDFW recheck flag: the same kind of combo box */
+var rkOpts = [], rkActive = -1;
+function rkShown(){
+  var q = $("rkInput").value.trim().toLowerCase();
+  return rkOpts.filter(function(o){ return !q || o.key.toLowerCase().indexOf(q) !== -1 || rkLabel(o.key).toLowerCase().indexOf(q) !== -1; });
+}
+function renderRkList(){
+  var ul = $("rkList"), shown = rkShown();
+  ul.innerHTML = "";
+  if (rkActive >= shown.length) rkActive = shown.length - 1;
+  shown.forEach(function(o, i){
+    var li = document.createElement("li");
+    li.id = "rkopt-" + i; li.className = "mc-opt" + (i === rkActive ? " act" : ""); li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", String(!!st.recheck[o.key])); li.dataset.key = o.key;
+    li.innerHTML = '<span class="mc-check" aria-hidden="true"></span><span class="mc-lab">' + esc(rkLabel(o.key)) + '</span><span class="n">' + o.count + "</span>";
+    ul.appendChild(li);
+  });
+  if (!shown.length){ var none = document.createElement("li"); none.className = "mc-none"; none.setAttribute("role", "presentation"); none.textContent = "No matching flag"; ul.appendChild(none); }
+  if (rkActive >= 0 && !$("rkList").hidden) $("rkInput").setAttribute("aria-activedescendant", "rkopt-" + rkActive); else $("rkInput").removeAttribute("aria-activedescendant");
+}
+function renderRkChips(){
+  var box = $("rkChips"); box.innerHTML = "";
+  onKeys(st.recheck).forEach(function(k){
+    var el = document.createElement("span"); el.className = "mc-chip";
+    el.innerHTML = "<span>" + esc(rkLabel(k)) + '</span><button type="button" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(rkLabel(k)) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
+    box.appendChild(el);
+  });
+}
+function openRk(open){
+  $("rkList").hidden = !open; $("rkInput").setAttribute("aria-expanded", String(open));
+  if (!open){ rkActive = -1; $("rkInput").removeAttribute("aria-activedescendant"); } else renderRkList();
+}
+function toggleRk(key){
+  if (st.recheck[key]) delete st.recheck[key]; else st.recheck[key] = true;
+  renderRkList(); renderRkChips(); refresh();
+}
+$("rkInput").addEventListener("focus", function(){ openRk(true); });
+$("rkInput").addEventListener("click", function(){ openRk(true); });
+$("rkInput").addEventListener("input", function(){ rkActive = 0; openRk(true); });
+$("rkToggle").addEventListener("click", function(){ if ($("rkList").hidden){ $("rkInput").focus(); openRk(true); } else openRk(false); });
+$("rkList").addEventListener("mousedown", function(e){ e.preventDefault(); });
+$("rkList").addEventListener("click", function(ev){ var li = ev.target.closest("li[data-key]"); if (li) toggleRk(li.dataset.key); });
+$("rkChips").addEventListener("click", function(ev){ var b = ev.target.closest("button[data-rm]"); if (b){ delete st.recheck[b.dataset.rm]; renderRkList(); renderRkChips(); refresh(); } });
+$("rkInput").addEventListener("keydown", function(e){
+  var shown = rkShown();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    if ($("rkList").hidden) openRk(true);
+    rkActive = shown.length ? (e.key === "ArrowDown" ? (rkActive + 1) % shown.length : (rkActive <= 0 ? shown.length - 1 : rkActive - 1)) : -1;
+    renderRkList();
+    var el = $("rkopt-" + rkActive); if (el && el.scrollIntoView) el.scrollIntoView({ block:"nearest" });
+  } else if (e.key === "Enter"){
+    if (!$("rkList").hidden && shown[rkActive]){ e.preventDefault(); toggleRk(shown[rkActive].key); }
+  } else if (e.key === "Escape"){
+    if (!$("rkList").hidden){ e.preventDefault(); e.stopPropagation(); openRk(false); }
+  } else if (e.key === "Backspace" && !this.value){
+    var ks = onKeys(st.recheck); if (ks.length){ delete st.recheck[ks[ks.length - 1]]; renderRkList(); renderRkChips(); refresh(); }
+  }
+});
+document.addEventListener("click", function(ev){ if (!ev.target.isConnected) return; if (!$("rkList").hidden && !ev.target.closest("#rkCombo")) openRk(false); });
 
 /* feature type: a combo box where several types can be picked */
 var ftOpts = [], ftActive = -1;
@@ -3864,6 +4279,10 @@ $("filters").addEventListener("click", function(ev){
 function buildExtraFilters(){
   var nat = items.filter(function(it){ return it.natural; }).length;
   $("natRow").hidden = !nat; $("natN").textContent = nat;
+  var eo = items.filter(function(it){ return it.eofu; }).length;
+  $("eofuRow").hidden = !eo; $("eofuN").textContent = eo;
+  var nf = items.filter(function(it){ return it.nfb; }).length;
+  $("nfbRow").hidden = !nf; $("nfbN").textContent = nf;
   var withDs = items.filter(function(it){ return isNum(it.p.ds_count); });
   $("dsBlock").hidden = !withDs.length;
   $("dsNoneN").textContent = withDs.filter(function(it){ return it.p.ds_count === 0; }).length;
@@ -3874,6 +4293,8 @@ function buildExtraFilters(){
   if (withUp) $("uhNote").textContent = "From the model run. " + withUp + " of " + items.length + " barriers have a value. Barriers without one are hidden while a minimum is set.";
 }
 $("hideNat").addEventListener("change", function(){ st.nat = this.checked; refresh(); });
+$("onlyEofu").addEventListener("change", function(){ st.eofu = this.checked; refresh(); });
+$("onlyNfb").addEventListener("change", function(){ st.nfb = this.checked; refresh(); });
 document.querySelectorAll('input[name="dsOpt"]').forEach(function(r){ r.addEventListener("change", function(){ if (this.checked){ st.ds = this.value; refresh(); } }); });
 $("uhMin").addEventListener("input", function(){ st.uh = this.value === "" || !isFinite(Number(this.value)) ? null : Math.max(0, Number(this.value)); refreshSoon(); });
 $("u0Min").addEventListener("input", function(){ st.u0 = this.value === "" || !isFinite(Number(this.value)) ? null : Math.max(0, Number(this.value)); refreshSoon(); });
@@ -3886,6 +4307,7 @@ $("sheetDone").addEventListener("click", closeSheet);
 $("sheetReset").addEventListener("click", function(){ clearFilter("all"); });
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape" || $("about").open || $("helpDlg").open) return;
+  if (e.target && e.target.closest && e.target.closest("#notesBody")) return;
   if (!$("tour").hidden){ endTour(); return; }
   if (!$("ruleFly").hidden){ closeFly(); return; }
   if (!$("filters").hidden){ closeSheet(); return; }
@@ -3920,6 +4342,10 @@ function buildMapBar(){
   edhLab.innerHTML = '<input type="checkbox" id="ref_edh"><span><i class="swdot" style="background:#6b7280"></i>EDH connectors</span>';
   edhLab.firstChild.addEventListener("change", function(){ toggleEdh(this.checked, this); updateCounts(); });
   chips.edh = edhLab;
+  var rpLab = document.createElement("label"); rpLab.className = "chk";
+  rpLab.innerHTML = '<input type="checkbox" id="ref_repaired"><span><i class="swdot" style="background:#7d8a93"></i>Repaired sites (WDFW)</span>';
+  rpLab.firstChild.addEventListener("change", function(){ toggleRepaired(this.checked, this); updateCounts(); });
+  chips.repaired = rpLab;
   var rvLab = document.createElement("label"); rvLab.className = "chk"; rvLab.style.display = "none";
   rvLab.innerHTML = '<input type="checkbox" id="ref_review"><span><i class="swdot" style="background:#e8590c"></i>Areas for review</span>';
   rvLab.firstChild.addEventListener("change", function(){ toggleReview(this.checked); updateCounts(); });
@@ -3928,7 +4354,7 @@ function buildMapBar(){
   $("swRefBox").innerHTML = "";
   if (chips.swifd){ chips.swifd.classList.add("cmp"); $("swRefBox").appendChild(chips.swifd); delete chips.swifd; }
   $("refBox").innerHTML = "";
-  ["fpdsi", "d303", "nw_hist", "nw_2040", "nhd", "edh"].concat(Object.keys(chips).filter(function(k){ return k !== "review"; }), ["review"]).forEach(function(id){
+  ["fpdsi", "d303", "nw_hist", "nw_2040", "nhd", "edh", "repaired"].concat(Object.keys(chips).filter(function(k){ return k !== "review"; }), ["review"]).forEach(function(id){
     if (chips[id]){ $("refBox").appendChild(chips[id]); delete chips[id]; }
   });
   initReview(rvLab.firstChild, rvLab);
@@ -3997,6 +4423,9 @@ function toggleLayers(open){
   var pop = $("layersPop"), card = $("habCard");
   pop.hidden = open === undefined ? !pop.hidden : !open;
   $("layersBtn").setAttribute("aria-expanded", String(!pop.hidden));
+  $("btnMapOpts").setAttribute("aria-expanded", String(!pop.hidden));
+  document.body.classList.toggle("pop-open", !pop.hidden && isPhone());   // on a phone the list and details step aside so the map and the options show together
+  if (pop.hidden) updateMapPad();
   if (!pop.hidden){                       // while Map options is open, the habitat card sits inside it so the two never overlap
     $("habSlot").appendChild(card); card.classList.add("inpanel"); renderLegend();
   } else {
@@ -4004,6 +4433,9 @@ function toggleLayers(open){
   }
 }
 $("layersBtn").addEventListener("click", function(){ toggleLayers(); });
+$("btnMapOpts").addEventListener("click", function(){ toggleLayers(); });
+$("popClose").addEventListener("click", function(){ toggleLayers(false); });
+window.addEventListener("resize", function(){ if (!isPhone()) document.body.classList.remove("pop-open"); else if (!$("layersPop").hidden) document.body.classList.add("pop-open"); });
 document.querySelectorAll("#layersPop .ptabs button").forEach(function(b){
   b.addEventListener("click", function(){
     document.querySelectorAll("#layersPop .ptabs button").forEach(function(x){ x.setAttribute("aria-selected", String(x === b)); });
@@ -4034,6 +4466,9 @@ function buildAbout(){
   h += '<table><tbody>' + TIERS.map(function(t){ return '<tr><th scope="row"><i class="swatch" style="background:' + t.color + '"></i> ' + esc(t.label) + "</th><td>" + esc(t.rule) + "</td></tr>"; }).join("") + "</tbody></table>";
   h += "<h3>Things to know</h3><ul>" +
     "<li><b>Natural barriers</b> are natural features, such as waterfalls. They are scored for the habitat they block, but they are not ranked, and they are not counted when the other barriers are ranked. They may not be project candidates. A natural barrier with no passability rating keeps the assumed 33% passability in this version.</li>" +
+    "<li><b>End of Fish Use.</b> Some barriers carry a purple outline and an End of Fish Use label. SPSSEG staff set this after reading the WDFW site report, for sites where fish use ends. It is a flag for context only. It does not change a barrier\u2019s score or the habitat and distances counted for any barrier.</li>" +
+    "<li><b>Same score.</b> Barriers with the same total score are ordered by the WDFW Significant Reach rating (Yes, then Unknown, then No), then the WDFW potential habitat gain, then the model\u2019s species benefit points, then the miles of stream upstream, higher first. The barrier ID is the last tiebreaker. Two barriers that match on all of these are tied, and their order means nothing.</li>" +
+    "<li><b>Repaired sites.</b> WDFW records some sites as repaired. A site with a repair record and no passability rating, where the structure was removed, is not scored. These sites are listed in the removed barriers list. Turn on Repaired sites (WDFW) in Map options to see them on the map.</li>" +
     "<li><b>Unknown passability.</b> Where a barrier has no passability rating, the model uses an assumed value. These show as Unknown or Unknown, modeled as 33% passable.</li>" +
     "<li><b>Missing data.</b> A barrier with no value for a water quality or future conditions measure gets the middle score, so it is neither rewarded nor penalized.</li>" +
     "<li><b>Connected barriers.</b> Selecting a barrier highlights the stream above it, the path below it to the outlet, and the other barriers on those stretches. Upstream marks point up and downstream marks point down. Arrows show the direction of flow.</li></ul>";
@@ -4041,7 +4476,7 @@ function buildAbout(){
     "<li><b>Stream network.</b> This run uses EDH stream lines where available. EDH is not yet available for the Harstine Island and Perry Creek watersheds, so streams there are derived from a flow accumulation model of lidar elevation data (accumulation threshold of 500,000 square feet). Barriers in those watersheds are scored on the derived network, so their upstream and downstream distances are estimates. Results will be updated when the remaining EDH network for Mason and Thurston Counties is released.</li>" +
     "<li><b>Derived line processing.</b> Derived lines were simplified (10 foot tolerance) and smoothed (30 foot) to match the sinuosity of EDH, because unsimplified lines overstate stream length above a barrier. Some lines were edited manually to follow road crossings.</li>" +
     "<li><b>Network repairs.</b> Gaps, T junctions and reversed line directions in the working copy of the network were corrected so that upstream and downstream traces connect. The published EDH dataset was not modified. Streams that terminate at a sink in the elevation model (lake, wetland, etc.) were left as mapped and are marked in the areas for review layer.</li>" +
-    "<li><b>Fish distribution (SWIFD).</b> SWIFD is digitized on NHD, so its lines do not coincide with EDH geometry. SPSSEG conflated SWIFD onto EDH by copying the EDH segments that lie within a set tolerance of each SWIFD line and carrying over the original attributes (species, run, distribution type, use, life history). Slivers, short stubs at confluences and dangling spurs were removed, and gaps and wrong forks were corrected by hand. For habitat miles, each species is built into a single set of unique lines using only valid distribution types, so a reach that carries several overlapping SWIFD records is counted once. Habitat above a barrier is summed from these lines along the upstream trace. Fish use at a barrier is read from the conflated lines at its location. Reaches that exist only in EDH or the derived lines have no recorded distribution, so habitat may still be underestimated in some small headwater streams. The original SWIFD on NHD can be displayed under Layers (Original SWIFD Lines (NHD)) for comparison.</li>" +
+    "<li><b>Fish distribution (SWIFD).</b> SWIFD is digitized on NHD, so SPSSEG conflated it onto EDH by copying the EDH segments within a set tolerance of each SWIFD line, keeping the original attributes, and cleaning slivers, stubs and gaps by hand. Habitat above a barrier is summed from these lines along the upstream trace, with overlapping records counted once. Reaches with no recorded distribution may leave habitat underestimated in small headwater streams. The original SWIFD (NHD) can be shown under Layers for comparison.</li>" +
     "<li><b>Barrier locations.</b> A current WDFW barrier download was used. Sites were snapped to the stream lines and reviewed. Results are marked as draft where a site has not been reviewed.</li>" +
     "<li><b>Natural barriers.</b> WDFW classifies some natural features as barriers without a passability value. These keep an assumed passability of 33%, are scored, and are excluded from the ranking. The original model ranked them. A rule that assigns 0% passability is built into the pipeline and will be tested before use.</li>" +
     "<li><b>Stream temperature, canopy and future climate.</b> NorWeST and VIC values are assigned from the nearest modeled line within 150 feet (100 feet in the original model). The wider distance accounts for those layers being built on NHD, which does not align with EDH. Barriers beyond that distance receive the middle score.</li>" +
@@ -4506,6 +4941,8 @@ var HELP_CARDS = [
   { g:"Finding barriers", k:"finder", t:"Search and list", x:"Search by barrier ID, stream, tributary or place. The list is ordered by score and can be re-sorted with the menu above it.", w:"Left panel." },
   { g:"Finding barriers", k:"filters", t:"Filters", x:"Narrow the list by priority tier, score, passability, network, feature type, watershed, species, ownership and survey date. Active filters appear as chips below the search box.", w:"Left panel, Filters button." },
   { g:"Finding barriers", k:"shortlist", t:"Saved barriers", x:"Select the star on a barrier to save it, then choose Saved to view only those barriers in the list and on the map. Saved barriers can be downloaded as a CSV or shared by link, and they are kept in this browser.", w:"Star on each list row and in the barrier panel, and the Saved button beside Filters." },
+  { g:"Finding barriers", k:"notes", t:"Personal notes", x:"Write private, timestamped notes on any barrier, whether or not it is saved. Each note records the barrier rank when it was written, so you can see later how the rank changed, and the search box also finds words inside your notes. Notes can be edited or deleted. They are kept in this browser only and are not sent to SPSSEG, so use Back up notes to save a file, and Restore from backup to bring them back or move them to another computer. In Chrome and Edge on a computer, Save automatically to a file keeps a file up to date after every change, and the browser asks for permission again on each visit, so choose Reconnect file to keep saving. To share one barrier, use Share this barrier to copy them as text, email them, or send them as a small file that the other person opens with Restore from backup. To share every note, send a full backup. A CSV download is also available.", w:"Notes tab in the barrier panel." },
+  { g:"Finding barriers", k:"notesfilter", t:"Barriers with notes", x:"A small note icon beside a barrier ID in the list means you have written notes on it. Choose Notes beside Saved to view only those barriers in the list and on the map.", w:"Notes button beside Saved." },
   { g:"Finding barriers", k:"lastrun", t:"Changes since the last run", x:"When the previous run is available, barriers that were not part of it are tagged New. Turning on Show rank changes beside Sort by also marks barriers that moved up or down the ranking, and the Score tab compares rank and score with the last run. Sorting by biggest change lists the largest moves first. Barriers from the last run that are no longer in the model are listed in a running No longer in the model list under the Sort by row, with a CSV download.", w:"Sort by row." },
   { g:"Finding barriers", k:"table", t:"Table", x:"All barriers in one sortable table, with a spreadsheet download.", w:"Top right, Table button." },
   { g:"Barrier panel", k:"overview", t:"Overview tab", x:"Score, rank and priority tier, the score by group, stream length and barrier counts upstream and downstream, and the site details.", w:"Right panel, Overview tab. It opens when a barrier is selected on the map or in the list." },
@@ -4544,6 +4981,8 @@ var HELP_GO = {
   finder:function(){ return ".finder"; },
   filters:function(){ return "#fToggle"; },
   shortlist:function(){ return "#slBtn"; },
+  notesfilter:function(){ return "#ntBtn"; },
+  notes:function(){ needBarrier("notes"); return "#tabbtn-notes"; },
   lastrun:function(){ return $("chgRow").hidden ? { msg:"No previous run is loaded in this version." } : "#sortSel"; },
   table:function(){ return "#btnTable"; },
   overview:function(){ needBarrier("overview"); return "#tabbtn-overview"; },
@@ -4589,6 +5028,8 @@ function buildHelp(){
 }
 var HELP_KW = {
   shortlist:"star favorite favourite bookmark save saved list csv share link",
+  notesfilter:"notes filter marker icon annotated my notes only",
+  notes:"note notes comment memo journal field observation timestamp private",
   lastrun:"changes new moved rank previous compare arrow badge removed repaired",
   table:"export csv download spreadsheet excel",
   filters:"filter narrow refine tier score owner species survey",
@@ -4792,7 +5233,8 @@ function slSync(){
   $("slNote").hidden = !slOnly;
   if (slOnly){
     var shown = filtered.length, hid = n - shown;
-    $("slMsg").textContent = n === 0 ? "You have no saved barriers. Select the star on a barrier to save it." :
+    var noSN = typeof notesOnly !== "undefined" && notesOnly && n > 0 && !items.some(function(it){ return shortlist[it.id] && notes[it.id] && notes[it.id].length; });
+    $("slMsg").textContent = noSN ? "None of your saved barriers have notes." : n === 0 ? "You have no saved barriers. Select the star on a barrier to save it." :
       "Saved: " + shown + " of " + n + " barrier" + (n === 1 ? "" : "s") + " shown" + (hid > 0 ? ". " + hid + " hidden by the current filters." : ".");
   }
 }
@@ -4839,6 +5281,376 @@ function slImport(){
   if (slIds().length){ slOnly = true; refresh(); }
   status(added ? "Saved " + added + " barrier" + (added === 1 ? "" : "s") + " from the link." : "Those barriers were already saved.", 6000);
 }
+
+
+/* personal notes: timestamped notes a person writes on any barrier, saved or not. Kept in this browser only, never sent to SPSSEG. */
+var NOTES_KEY = "wria14_notes", notes = {}, notesEdit = null;
+try { var rawN = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}"); if (rawN && typeof rawN === "object") notes = rawN; } catch (e) { notes = {}; }
+function notesSave(){ try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) { status("Could not save notes in this browser. Storage may be turned off.", 6000); } if (typeof notesFileQueue === "function") notesFileQueue(); }
+function notesFor(id){ return (notes[id] || []).slice().sort(function(a, b){ return a.t < b.t ? 1 : (a.t > b.t ? -1 : 0); }); }
+function notesStamp(iso){
+  var d = new Date(iso); if (isNaN(d)) return iso;
+  return d.toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
+}
+function notesCount(){
+  var b = $("notesN"); if (!b) return;
+  var n = selected && notes[selected.id] ? notes[selected.id].length : 0;
+  b.hidden = !n; b.textContent = n;
+  if (typeof notesMarksSync === "function") notesMarksSync();
+  if (typeof notesOnly !== "undefined" && notesOnly && !Object.keys(notes).length){ notesOnly = false; refresh(); }
+}
+var notesDrafts = {}, notesManageOpen = false;
+try { notesDrafts = JSON.parse(sessionStorage.getItem("wria14_note_drafts") || "{}") || {}; } catch (e) { notesDrafts = {}; }
+function notesDraftSave(){ try { sessionStorage.setItem("wria14_note_drafts", JSON.stringify(notesDrafts)); } catch (e) {} }
+function notesAgo(iso){
+  var d = new Date(iso); if (isNaN(d)) return String(iso);
+  var m = Math.round((Date.now() - d.getTime()) / 60000);
+  if (m < 1) return "Just now";
+  if (m < 60) return m + (m === 1 ? " minute ago" : " minutes ago");
+  var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+  var dd = Math.round(h / 24); if (dd < 7) return dd + (dd === 1 ? " day ago" : " days ago");
+  return d.toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" });
+}
+function notesLinkify(text){
+  var re = /(https?:\/\/[^\s<]+)|((?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:org|com|gov|net|edu|us|io)\b(?:\/[^\s<]*)?)/gi;
+  return esc(text).replace(re, function(m, full, bare, off, str){
+    if (bare && off > 0 && /[@\w.\/-]/.test(str.charAt(off - 1))) return m;
+    var u = m, tail = "", t = u.match(/[.,;:!?)\]]+$/);
+    if (t){ tail = t[0]; u = u.slice(0, u.length - tail.length); }
+    var href = /^https?:\/\//i.test(u) ? u : "https://" + u;
+    return '<a href="' + href + '" target="_blank" rel="noopener">' + u + "</a>" + tail;
+  });
+}
+function notesRankPill(it, n){
+  if (!it || typeof n.r !== "number") return "";
+  var when = '<span class="nt-rk">Rank ' + n.r + " when written</span>";
+  if (!(it.ranked && isNum(it.rank))) return when + '<span class="ctag nw">Not ranked now</span>';
+  var d = n.r - it.rank;
+  if (d === 0) return when + '<span class="ctag nw">Unchanged</span>';
+  return when + '<span class="ctag ' + (d > 0 ? "up" : "dn") + '" title="Rank now ' + it.rank + '"><span aria-hidden="true">' + (d > 0 ? "▲" : "▼") + Math.abs(d) + '</span><span class="sr">' + (d > 0 ? "Up " : "Down ") + Math.abs(d) + " places, now rank " + it.rank + "</span></span>";
+}
+function notesRender(){
+  var box = $("notesBody"); if (!box || !selected) return;
+  var id = selected.id, list = notesFor(id), total = Object.keys(notes).reduce(function(a, k){ return a + notes[k].length; }, 0);
+  var nb = Object.keys(notes).length, draft = notesDrafts[id] || "";
+  var lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var h = '<p class="nt-priv">' + lock + '<span>Private notes on barrier ' + esc(id) + '. Kept on this device only.</span></p>' +
+    '<div class="nt-form nt-compose"><textarea id="ntText" rows="2" placeholder="What did you see here, or what should be checked next?" aria-label="New note for barrier ' + esc(id) + '">' + esc(draft) + '</textarea>' +
+    '<div class="nt-act"><button type="button" class="btn main" id="ntAdd"' + (draft.trim() ? "" : " disabled") + '>Add note</button><span class="nt-hint">Ctrl or Cmd and Enter</span></div></div>';
+  if (!list.length) h += '<div class="nt-empty" id="ntNone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><b>No notes on this barrier yet</b><span>Jot down field observations, landowner contacts or follow ups. Each note keeps the date and the rank at the time.</span></div>';
+  else h += '<ul class="nt-list" aria-label="Notes on barrier ' + esc(id) + ', newest first">' + list.map(function(n){
+    var full = notesStamp(n.t);
+    if (notesEdit === n.t) return '<li class="nt-item"><div class="nt-meta"><span>' + esc(full) + '</span></div><div class="nt-form"><textarea id="ntEditText" aria-label="Edit note from ' + esc(full) + '">' + esc(n.x) + '</textarea><div class="nt-act"><button type="button" class="btn main" data-nt="saveedit" data-t="' + esc(n.t) + '">Save</button><button type="button" class="btn" data-nt="canceledit">Cancel</button></div></div></li>';
+    var pill = notesRankPill(selected, n);
+    return '<li class="nt-item"><div class="nt-meta"><time datetime="' + esc(n.t) + '" title="' + esc(full) + '">' + esc(notesAgo(n.t)) + '</time>' + (n.e ? '<span class="nt-ed" title="Edited ' + esc(notesStamp(n.e)) + '">edited</span>' : "") + '<span class="sp"></span><button type="button" class="linkbtn" data-nt="edit" data-t="' + esc(n.t) + '">Edit</button><button type="button" class="linkbtn" data-nt="del" data-t="' + esc(n.t) + '">Delete</button></div><div class="nt-text">' + notesLinkify(n.x) + "</div>" + (pill ? '<div class="nt-rank">' + pill + "</div>" : "") + "</li>";
+  }).join("") + '</ul><div class="nt-share" role="group" aria-label="Share the notes on barrier ' + esc(id) + '"><span>Share this barrier</span><button type="button" class="btn" id="ntShCopy">Copy as text</button><button type="button" class="btn" id="ntShMail">Email</button><button type="button" class="btn" id="ntShFile">As a file</button></div>';
+  h += '<details class="nt-tips"' + (total ? "" : " open") + '><summary>How notes work</summary><ul>' +
+    '<li><b>What to write.</b> What you saw, who to contact, what to check next. Paste a web link to a file in Drive or SharePoint and it becomes clickable.</li>' +
+    '<li><b>Date and rank.</b> Each note keeps the time you wrote it and the barrier rank then, so you can see later whether it moved.</li>' +
+    '<li><b>Finding notes.</b> The search box matches words inside notes. The Notes button beside Saved lists only barriers you have written on.</li>' +
+    '<li><b>Keeping notes safe.</b> Notes live in this browser and are lost if its data is cleared. Back them up, or save automatically to a file.</li>' +
+    '<li><b>Sharing.</b> Use Share this barrier to copy its notes as text, email them, or send them as a file the other person opens with Restore from backup. To share every note, send a full backup.</li></ul></details>';
+  /* manage: one quiet row with a status, and the tools inside */
+  var chipCls = "", chip;
+  if (nfSupported && nfState === "ok"){ chipCls = "ok"; chip = "Saved to " + esc(nfHandle.name); }
+  else if (nfSupported && nfState === "needs"){ chipCls = "warn"; chip = "Reconnect to keep saving"; }
+  else if (!total){ chip = "Backup and restore"; }
+  else if (notesBackupDue()){ chipCls = "warn"; chip = "Not backed up yet"; }
+  else { chipCls = "ok"; chip = "Last backup " + esc(notesAgo(notesLastBackup())).toLowerCase(); }
+  h += '<div class="nt-manage-row"><details class="nt-manage" id="ntManage"' + (notesManageOpen ? " open" : "") + '><summary><span class="dot ' + chipCls + '"></span><span>' + chip + '</span><span class="sp"></span><span class="nt-more">Manage</span></summary><div class="nt-mbody">' +
+    (nfSupported && nfState === "none" ? '<button type="button" class="btn main nt-auto" id="ntAuto">Save automatically to a file</button><p class="note nt-warnhint">Chrome and Edge will warn that this site can see edits to that file. The access covers only that one file.</p>' : "") +
+    '<div class="nt-tools">' + (nfSupported && nfState !== "none" ? '<button type="button" class="btn" id="ntAutoOff">Stop saving to file</button>' : "") + (total ? '<button type="button" class="btn" id="ntBackup">Back up all notes</button><button type="button" class="btn" id="ntCsv">Download all as CSV</button>' : "") + '<button type="button" class="btn" id="ntRestore">Restore from backup</button><input type="file" id="ntFile" accept=".json,application/json" hidden></div>' +
+    '<p class="note">' + (total ? total + " note" + (total === 1 ? "" : "s") + " on " + nb + " barrier" + (nb === 1 ? "" : "s") + ". " : "") +
+    (nfSupported && nfState === "ok" ? "Every change is written to " + esc(nfHandle.name) + ". Keep that file in a folder that is backed up, such as OneDrive or Google Drive." :
+     nfSupported && nfState === "needs" ? "The browser asks for permission again after each visit. Choose Reconnect file to keep saving to " + esc(nfHandle.name) + "." :
+     nfSupported ? "Notes live only in this browser and are lost if its data is cleared. Back them up, or save automatically to a file." :
+     "Notes live only in this browser and are lost if its data is cleared. Use Back up notes to keep a copy. Automatic saving to a file works in Chrome and Edge on a computer.") + '</p></div></details>' +
+    (nfSupported && nfState === "needs" ? '<button type="button" class="btn main nt-rc" id="ntReconnect">Reconnect file</button>' : "") + '</div>';
+  var fu = feedbackUrlFor(selected);
+  h += '<p class="nt-foot">' + lock + '<span>SPSSEG cannot see your notes.' + (fu ? ' To tell SPSSEG about a problem, <a class="fblink" href="' + esc(fu) + '" target="_blank" rel="noopener">report a problem with this barrier</a>.' : "") + "</span></p>";
+  box.innerHTML = h;
+  notesGrow($("ntText"));
+  if (notesEdit){ var te = $("ntEditText"); if (te) te.focus(); }
+}
+setInterval(function(){
+  if (document.hidden) return;
+  document.querySelectorAll("#notesBody time[datetime]").forEach(function(t){ var v = notesAgo(t.getAttribute("datetime")); if (t.textContent !== v) t.textContent = v; });
+}, 30000);
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) return;
+  document.querySelectorAll("#notesBody time[datetime]").forEach(function(t){ t.textContent = notesAgo(t.getAttribute("datetime")); });
+});
+function notesGrow(ta){ if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(220, Math.max(56, ta.scrollHeight + 2)) + "px"; }
+$("dBody").addEventListener("input", function(ev){
+  var t = ev.target; if (!t || t.id !== "ntText" || !selected) return;
+  notesDrafts[selected.id] = t.value; if (!t.value) delete notesDrafts[selected.id];
+  notesDraftSave(); notesGrow(t);
+  var ab = $("ntAdd"); if (ab) ab.disabled = !t.value.trim();
+});
+$("dBody").addEventListener("toggle", function(ev){ if (ev.target && ev.target.id === "ntManage") notesManageOpen = ev.target.open; }, true);
+function notesAdd(){
+  var ta = $("ntText"); if (!ta || !selected) return;
+  var v = ta.value.trim();
+  if (!v){ status("Write a note first.", 2500); ta.focus(); return; }
+  var id = selected.id;
+  delete notesDrafts[id]; notesDraftSave();
+  var nn = { t:new Date().toISOString(), x:v };
+  if (selected.ranked && isNum(selected.rank)) nn.r = selected.rank;
+  if (isNum(selected.p.total)) nn.s = selected.p.total;
+  (notes[id] = notes[id] || []).push(nn);
+  notesSave(); notesPersist(); notesRender(); notesCount();
+  var nt = $("ntText"); if (nt) nt.focus();
+  status("Note added to barrier " + id + ".", 2200);
+}
+
+function notesRankLine(it, n){
+  if (!it || typeof n.r !== "number") return "";
+  if (!(it.ranked && isNum(it.rank))) return "Rank " + n.r + " when written, not ranked now";
+  var d = n.r - it.rank;
+  return "Rank " + n.r + " when written" + (d === 0 ? ", unchanged" : ", now " + it.rank + " (" + (d > 0 ? "up " : "down ") + Math.abs(d) + ")");
+}
+function notesFileStamp(d){
+  var z = function(n){ return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "_" + z(d.getHours()) + z(d.getMinutes());
+}
+function notesLocal(iso){
+  if (!iso) return "";
+  var d = new Date(iso); if (isNaN(d)) return iso;
+  var z = function(n){ return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes());
+}
+function notesCsv(){
+  function q(v){ v = (v === null || v === undefined) ? "" : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var byId = {}; items.forEach(function(it){ byId[it.id] = it; });
+  var head = ["Barrier ID","Stream","Tributary to","Note date and time","Edited","Note","Rank when written","Score when written","Current rank","Current score","Rank change since note","Priority tier","Passability","Watershed","Note timestamp (UTC)"];
+  var rows = [head.map(q).join(",")];
+  Object.keys(notes).sort().forEach(function(id){
+    var it = byId[id], p = it ? it.p : null;
+    notes[id].slice().sort(function(a, b){ return a.t < b.t ? -1 : 1; }).forEach(function(n){
+      var cur = it && it.ranked && isNum(it.rank) ? it.rank : "";
+      var chg = (typeof n.r === "number" && cur !== "") ? n.r - cur : "";
+      rows.push([id, it ? (p.stream || "Unnamed") : "Not in this model run", p ? p.trib || "" : "", notesLocal(n.t), notesLocal(n.e), n.x,
+        typeof n.r === "number" ? n.r : "", typeof n.s === "number" ? n.s : "", cur, p && isNum(p.total) ? p.total : "", chg,
+        it ? it.tier.label : "", it ? passClassP(p) : "", p ? p.watershed || "" : "", n.t].map(q).join(","));
+    });
+  });
+  var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+  downloadText("﻿" + rows.join("\r\n"), "text/csv;charset=utf-8", "wria14_notes_" + notesFileStamp(d) + ".csv");
+  status("Downloaded your notes.");
+}
+$("dBody").addEventListener("click", function(ev){
+  if (!selected) return;
+  if (ev.target.closest("#ntAdd")){ notesAdd(); return; }
+  if (ev.target.closest("#ntCsv")){ notesCsv(); return; }
+  var b = ev.target.closest("button[data-nt]"); if (!b) return;
+  var id = selected.id, arr = notes[id] || [], a = b.dataset.nt, t = b.dataset.t;
+  if (a === "edit"){ notesEdit = t; notesRender(); }
+  else if (a === "canceledit"){ notesEdit = null; notesRender(); }
+  else if (a === "saveedit"){
+    var v = ($("ntEditText") || {}).value; v = (v || "").trim();
+    if (!v){ status("A note cannot be empty. Use Delete to remove it.", 3000); return; }
+    arr.forEach(function(n){ if (n.t === t){ n.x = v; n.e = new Date().toISOString(); } });
+    notesEdit = null; notesSave(); notesRender(); status("Note updated.", 2000);
+  } else if (a === "del"){
+    if (!window.confirm("Delete this note? This cannot be undone.")) return;
+    notes[id] = arr.filter(function(n){ return n.t !== t; });
+    if (!notes[id].length) delete notes[id];
+    notesSave(); notesRender(); notesCount(); status("Note deleted.", 2000);
+  }
+});
+
+var NOTES_BK = "wria14_notes_backup";
+function notesLastBackup(){ try { return localStorage.getItem(NOTES_BK) || ""; } catch (e) { return ""; } }
+function notesBackupDue(){
+  var t = notesLastBackup(); if (!t) return true;
+  var d = new Date(t); return isNaN(d) || (Date.now() - d.getTime()) > 30 * 86400000;
+}
+function notesPersist(){ try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
+function notesBackup(){
+  var now = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+  var data = { app:"wria14_notes", version:1, exported:now.toISOString(), notes:notes };
+  downloadText(JSON.stringify(data, null, 1), "application/json", "wria14_notes_backup_" + notesFileStamp(now) + ".json");
+  try { localStorage.setItem(NOTES_BK, now.toISOString()); } catch (e) {}
+  notesRender();
+  status("Backup downloaded. Keep the file somewhere safe.", 5000);
+}
+function notesMergeData(data){
+  var src = data && data.app === "wria14_notes" && data.notes && typeof data.notes === "object" ? data.notes : null;
+  if (!src) return null;
+  var added = 0, updated = 0;
+  Object.keys(src).forEach(function(id){
+    if (!Array.isArray(src[id])) return;
+    src[id].forEach(function(n){
+      if (!n || typeof n.t !== "string" || typeof n.x !== "string" || !n.x.trim() || isNaN(new Date(n.t))) return;
+      var arr = (notes[id] = notes[id] || []);
+      var cur = arr.filter(function(m){ return m.t === n.t; })[0];
+      var clean = { t:n.t, x:n.x }; if (typeof n.e === "string" && !isNaN(new Date(n.e))) clean.e = n.e;
+      if (typeof n.r === "number" && isFinite(n.r)) clean.r = n.r;
+      if (typeof n.s === "number" && isFinite(n.s)) clean.s = n.s;
+      if (!cur){ arr.push(clean); added += 1; }
+      else if ((clean.e || "") > (cur.e || "")){ cur.x = clean.x; cur.e = clean.e; updated += 1; }
+    });
+    if (!notes[id].length) delete notes[id];
+  });
+  return { added:added, updated:updated };
+}
+function notesRestore(file){
+  var r = new FileReader();
+  r.onerror = function(){ status("Could not read that file.", 5000); };
+  r.onload = function(){
+    var data, res;
+    try { data = JSON.parse(String(r.result)); } catch (e) { status("That file is not a notes backup.", 5000); return; }
+    res = notesMergeData(data);
+    if (!res){ status("That file is not a notes backup.", 5000); return; }
+    notesSave(); notesPersist(); notesRender(); notesCount();
+    status(res.added || res.updated ? "Restored " + res.added + " new note" + (res.added === 1 ? "" : "s") + (res.updated ? " and updated " + res.updated : "") + "." : "Nothing new in that backup. Your notes were already here.", 6000);
+  };
+  r.readAsText(file);
+}
+/* automatic saving to a file the person picks (Chrome and Edge on a computer). The file handle is kept in IndexedDB. Other browsers use Back up notes. */
+var nfSupported = !!(window.showSaveFilePicker && window.indexedDB);
+var nfHandle = null, nfState = "none", nfTimer = null;
+function nfDb(){
+  return new Promise(function(res, rej){
+    var q = indexedDB.open("wria14_notes_db", 1);
+    q.onupgradeneeded = function(){ q.result.createObjectStore("h"); };
+    q.onsuccess = function(){ res(q.result); };
+    q.onerror = function(){ rej(q.error); };
+  });
+}
+function nfIdb(mode, fn){
+  return nfDb().then(function(db){ return new Promise(function(res, rej){
+    var tx = db.transaction("h", mode), st = tx.objectStore("h"), rq = fn(st);
+    tx.oncomplete = function(){ res(rq ? rq.result : undefined); db.close(); };
+    tx.onerror = function(){ rej(tx.error); db.close(); };
+  }); });
+}
+function nfJson(){ return JSON.stringify({ app:"wria14_notes", version:1, exported:new Date().toISOString(), notes:notes }, null, 1); }
+function nfWrite(){
+  if (!nfHandle || nfState !== "ok") return Promise.resolve(false);
+  return nfHandle.createWritable().then(function(w){
+    return w.write(nfJson()).then(function(){ return w.close(); });
+  }).then(function(){
+    try { localStorage.setItem(NOTES_BK, new Date().toISOString()); } catch (e) {}
+    return true;
+  }, function(){ nfState = "needs"; notesRender(); status("Could not write the notes file. Choose Reconnect file in the Notes tab.", 6000); return false; });
+}
+function notesFileQueue(){
+  if (!nfHandle || nfState !== "ok") return;
+  clearTimeout(nfTimer); nfTimer = setTimeout(nfWrite, 600);
+}
+function nfReadMerge(){
+  return nfHandle.getFile().then(function(f){ return f.text(); }).then(function(t){
+    if (!t.trim()) return null;
+    try { return notesMergeData(JSON.parse(t)); } catch (e) { return null; }
+  });
+}
+function nfInit(){
+  if (!nfSupported) return;
+  nfIdb("readonly", function(st){ return st.get("notesFile"); }).then(function(h){
+    if (!h) return;
+    nfHandle = h;
+    return h.queryPermission({ mode:"readwrite" }).then(function(p){
+      nfState = p === "granted" ? "ok" : "needs";
+      if (nfState === "ok") return nfReadMerge().then(function(res){ if (res && (res.added || res.updated)){ notesSave(); notesCount(); } return nfWrite(); });
+    });
+  }).then(function(){ if (selected) notesRender(); }, function(){});
+}
+function nfEnable(){
+  window.showSaveFilePicker({ suggestedName:"wria14_notes.json", startIn:"documents", types:[{ description:"Notes file", accept:{ "application/json":[".json"] } }] }).then(function(h){
+    nfHandle = h; nfState = "ok";
+    return nfIdb("readwrite", function(st){ return st.put(h, "notesFile"); }).then(function(){ return nfReadMerge(); }).then(function(){
+      notesSave(); return nfWrite();
+    }).then(function(){ notesPersist(); notesRender(); notesCount(); status("Notes now save automatically to " + h.name + ".", 6000); });
+  }, function(){});
+}
+function nfReconnect(){
+  if (!nfHandle) return;
+  nfHandle.requestPermission({ mode:"readwrite" }).then(function(p){
+    if (p !== "granted"){ status("Permission was not given.", 4000); return; }
+    nfState = "ok";
+    return nfReadMerge().then(function(){ notesSave(); return nfWrite(); }).then(function(){ notesRender(); notesCount(); status("Reconnected to " + nfHandle.name + ".", 4000); });
+  });
+}
+function nfStop(){
+  nfHandle = null; nfState = "none";
+  nfIdb("readwrite", function(st){ return st.delete("notesFile"); }).then(function(){ notesRender(); status("Automatic saving to a file is off. Your notes are still in this browser.", 5000); }, function(){ notesRender(); });
+}
+nfInit();
+$("dBody").addEventListener("click", function(ev){
+  if (ev.target.closest("#ntBackup")){ notesBackup(); return; }
+  if (ev.target.closest("#ntRestore")){ var f = $("ntFile"); if (f) f.click(); }
+  if (ev.target.closest("#ntAuto")) nfEnable();
+  if (ev.target.closest("#ntReconnect")) nfReconnect();
+  if (ev.target.closest("#ntAutoOff")) nfStop();
+});
+$("dBody").addEventListener("change", function(ev){
+  var t = ev.target;
+  if (t && t.id === "ntFile" && t.files && t.files[0]){ notesRestore(t.files[0]); t.value = ""; }
+});
+if (Object.keys(notes).length) notesPersist();
+
+var notesOnly = false;
+var NOTE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>';
+function noteMarkHtml(id){
+  var has = typeof notes !== "undefined" && notes && notes[id] && notes[id].length;
+  return '<span class="nmark" data-nid="' + esc(id) + '" title="You have notes on this barrier"' + (has ? "" : " hidden") + '>' + NOTE_SVG + '<span class="sr"> Has notes</span></span>';
+}
+function notesMarksSync(){
+  document.querySelectorAll("#list .nmark").forEach(function(m){ m.hidden = !(notes[m.dataset.nid] && notes[m.dataset.nid].length); });
+  var n = Object.keys(notes).filter(function(k){ return notes[k].length; }).length, b = $("ntN");
+  if (b){ b.hidden = !n; b.textContent = n; }
+  var nb = $("ntBtn"); if (nb) nb.setAttribute("aria-pressed", notesOnly ? "true" : "false");
+}
+notesMarksSync();
+$("ntBtn").addEventListener("click", function(){
+  if (!notesOnly && !Object.keys(notes).length){ status("You have no notes yet. Open a barrier and choose the Notes tab to write one.", 6000); return; }
+  notesOnly = !notesOnly; refresh();
+});
+
+function notesShareText(it){
+  var id = it.id, list = (notes[id] || []).slice().sort(function(a, b){ return a.t < b.t ? -1 : 1; });
+  var title = ($("appTitle") && $("appTitle").textContent) || "WRIA 14 Fish Passage Prioritization";
+  var sub = [it.p.stream || "Unnamed", it.p.trib ? "tributary to " + it.p.trib : ""].filter(Boolean).join(", ");
+  var lines = [title, "Barrier " + id + " (" + sub + ")"];
+  if (it.ranked && isNum(it.rank)) lines.push("Rank " + it.rank + (isNum(it.p.total) ? ", score " + it.p.total : ""));
+  lines.push("");
+  list.forEach(function(n){
+    lines.push(notesStamp(n.t) + (n.e ? " (edited)" : ""));
+    lines.push(n.x);
+    var rl = notesRankLine(it, n); if (rl) lines.push(rl);
+    lines.push("");
+  });
+  lines.push("Open this barrier in the app: " + location.origin + location.pathname + "#b=" + encodeURIComponent(id));
+  return lines.join("\n");
+}
+function notesCopy(text, msg){
+  var done = function(){ status(msg, 4000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ window.prompt("Copy these notes", text); });
+  else window.prompt("Copy these notes", text);
+}
+function notesShareFile(it){
+  var id = it.id, now = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; }, one = {};
+  one[id] = notes[id] || [];
+  downloadText(JSON.stringify({ app:"wria14_notes", version:1, exported:now.toISOString(), notes:one }, null, 1), "application/json",
+    "wria14_notes_" + String(id).replace(/[^A-Za-z0-9._-]/g, "_") + "_" + notesFileStamp(now) + ".json");
+  status("Downloaded a file with the notes for barrier " + id + ". The other person opens the app and chooses Manage, then Restore from backup.", 7000);
+}
+$("dBody").addEventListener("click", function(ev){
+  if (!selected) return;
+  if (ev.target.closest("#ntShCopy")) notesCopy(notesShareText(selected), "Notes copied. Paste them into an email or message.");
+  else if (ev.target.closest("#ntShFile")) notesShareFile(selected);
+  else if (ev.target.closest("#ntShMail")){
+    var subj = "Notes on barrier " + selected.id, text = notesShareText(selected), long = text.length > 1700;
+    notesCopy(text, long ? "Notes copied. Paste them into the email that opens. If no email app opens, paste them into a new message." : "Notes copied. If no email app opens, paste them into a new message.");
+    var a = document.createElement("a");
+    a.href = "mailto:?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(long ? "Paste the notes here." : text);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+});
+$("dBody").addEventListener("keydown", function(ev){
+  if (ev.target && ev.target.id === "ntText" && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)){ ev.preventDefault(); notesAdd(); }
+});
 
 /* since the last run: the previous barrier file, ranked the same way, gives each barrier a rank change */
 var prevLoaded = false, showChg = false, CHG_KEY = "wria14_changes";   // off until a person turns it on
