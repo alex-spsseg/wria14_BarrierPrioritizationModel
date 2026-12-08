@@ -269,7 +269,7 @@ body.has-detail .tierkey{display:none}
 .nt-tips[open] summary::before{transform:rotate(90deg)}
 .nt-tips ul{margin:0;padding:0 14px 10px 28px;display:flex;flex-direction:column;gap:6px;line-height:1.38}
 .nt-share{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--muted)}
-.nt-share span{font-weight:600;margin-right:2px}
+.nt-share span{font-weight:600;flex-basis:100%}
 .nt-share .btn{padding:3px 11px;font-size:.78rem}
 .nt-priv,.nt-foot{display:flex;gap:7px;align-items:flex-start;margin:0 0 10px;color:var(--muted);font-size:.84rem;line-height:1.35}
 .nt-foot{margin:14px 0 0;font-size:.8rem}
@@ -816,6 +816,15 @@ dialog td.num,dialog th.num{text-align:right}
   .drawer{left:8px;right:8px;height:58%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+.nt-quiet{background:none;border:0;padding:6px 0;margin-top:6px;color:var(--muted,#5b6b78);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+.nt-quiet:hover{color:#b3261e}
+.nt-links{display:flex;gap:16px;flex-wrap:wrap}
+.nt-links .nt-quiet{margin-top:2px}
+.nt-links #ntEarlier:hover,.nt-inline:hover{color:inherit}
+.nt-inline{padding:0;margin:0;font-size:inherit;color:inherit}
+.nt-grp{font-size:12px;font-weight:600;color:var(--muted,#5b6b78);margin:10px 0 4px}
+.nt-snaps{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.nt-snaps .btn{text-align:left}
 </style>
 </head>
 <body>
@@ -906,13 +915,14 @@ dialog td.num,dialog th.num{text-align:right}
           </div></div></details>
         <details class="dd fg" id="passGroup"><summary><span class="ft">Passability</span><span class="fsum" data-fsum="pass" hidden></span></summary><div class="fgb">
           <div id="passBox"></div>
+          <div class="note" style="margin-top:8px">Unknown has no passability rating. Not applicable (N/A) means the table gives none. Modeled as 33% means the model assumed a value because the barrier has no rating.</div>
           <div class="fsub" id="reasonHead" hidden>Barrier reason</div>
           <div id="reasonBox"><div class="mcombo" id="brCombo">
             <div class="mc-chips" id="brChips"></div>
             <div class="mc-field"><input id="brInput" type="text" role="combobox" aria-expanded="false" aria-controls="brList" aria-autocomplete="list" aria-label="Barrier reasons. Type to search and pick one or more." placeholder="All barrier reasons" autocomplete="off"><button type="button" class="mc-toggle" id="brToggle" tabindex="-1" aria-label="Show or hide the barrier reason list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
             <ul class="mc-list" id="brList" role="listbox" aria-multiselectable="true" aria-label="Barrier reasons" hidden></ul>
           </div></div>
-          <div class="note">Unknown has no passability rating. Not applicable (N/A) means the table gives none. Modeled as 33% means the model assumed a value because the barrier has no rating.</div></div></details>
+</div></details>
         <details class="dd fg" id="netGroup"><summary><span class="ft">Network</span><span class="fsum" data-fsum="net" hidden></span></summary><div class="fgb">
           <div id="dsBlock">
             <div class="fsub">Downstream barriers</div>
@@ -923,10 +933,12 @@ dialog td.num,dialog th.num{text-align:right}
           </div>
           <div id="uhBlock" style="margin-top:14px">
             <div class="fsub">Upstream habitat, at least</div>
-            <label class="lbl" for="uhMin">Stream miles upstream</label>
-            <input id="uhMin" type="number" min="0" step="any" inputmode="decimal" placeholder="Miles">
-            <label class="lbl" for="u0Min" style="margin-top:10px">Miles up to the next total barrier</label>
-            <input id="u0Min" type="number" min="0" step="any" inputmode="decimal" placeholder="Miles">
+            <label class="lbl" for="u0Pre">Miles up to the next total barrier</label>
+            <select id="u0Pre"></select>
+            <input id="u0Min" type="number" min="0" step="any" inputmode="decimal" placeholder="Miles" aria-label="Custom minimum miles up to the next total barrier" hidden style="margin-top:6px">
+            <label class="lbl" for="uhPre" style="margin-top:10px">Stream miles upstream</label>
+            <select id="uhPre"></select>
+            <input id="uhMin" type="number" min="0" step="any" inputmode="decimal" placeholder="Miles" aria-label="Custom minimum stream miles upstream" hidden style="margin-top:6px">
             <div class="note" id="uhNote"></div>
           </div></div></details>
         <details class="dd fg" id="ftGroup"><summary><span class="ft">Feature type</span><span class="fsum" data-fsum="ftype" hidden></span></summary><div class="fgb">
@@ -955,7 +967,7 @@ dialog td.num,dialog th.num{text-align:right}
           <div id="useBlock" style="margin-top:14px"><div class="fsub">Fish use recorded</div><div class="note" style="margin-top:0">From SWIFD. Barriers with any selected species.</div><div id="useBox"></div></div>
         </div></details>
         <details class="dd fg" id="ownGroup"><summary><span class="ft">Ownership</span><span class="fsum" data-fsum="own" hidden></span></summary><div class="fgb" id="ownerBox"></div></details>
-        <details class="dd fg" id="surveyGroup"><summary><span class="ft">Last surveyed and recheck</span><span class="fsum" data-fsum="survey" hidden></span></summary><div class="fgb">
+        <details class="dd fg" id="surveyGroup"><summary><span class="ft">Survey</span><span class="fsum" data-fsum="survey" hidden></span></summary><div class="fgb">
           <label class="lbl" for="sPreset">Surveyed</label>
           <select id="sPreset">
             <option value="">Any time</option>
@@ -969,6 +981,12 @@ dialog td.num,dialog th.num{text-align:right}
             <div class="grow"><label class="lbl" for="sFrom">From</label><input id="sFrom" type="date"></div>
             <div class="grow"><label class="lbl" for="sTo">To</label><input id="sTo" type="date"></div>
           </div>
+          <div class="fsub" id="methHead" hidden style="margin-top:14px" title="Level A and Level B are WDFW culvert survey levels. Level B also measures depth and velocity. Other feature types are listed by their own WDFW assessment form.">Survey method</div>
+          <div id="methBox"><div class="mcombo" id="smCombo">
+            <div class="mc-chips" id="smChips"></div>
+            <div class="mc-field"><input id="smInput" type="text" role="combobox" aria-expanded="false" aria-controls="smList" aria-autocomplete="list" aria-label="Survey methods. Type to search and pick one or more." placeholder="All survey methods" autocomplete="off"><button type="button" class="mc-toggle" id="smToggle" tabindex="-1" aria-label="Show or hide the survey method list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
+            <ul class="mc-list" id="smList" role="listbox" aria-multiselectable="true" aria-label="Survey methods" hidden></ul>
+          </div></div>
           <div id="rcheckBlock" hidden style="margin-top:14px"><div class="fsub">WDFW recheck flag</div><div class="mcombo" id="rkCombo">
             <div class="mc-chips" id="rkChips"></div>
             <div class="mc-field"><input id="rkInput" type="text" role="combobox" aria-expanded="false" aria-controls="rkList" aria-autocomplete="list" aria-label="WDFW recheck flags. Type to search and pick one or more." placeholder="All recheck flags" autocomplete="off"><button type="button" class="mc-toggle" id="rkToggle" tabindex="-1" aria-label="Show or hide the recheck flag list"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></div>
@@ -1444,6 +1462,8 @@ function typeTokens(v){
 }
 var PASS_OPTIONS = [["total", "Total barrier (0% passable)"], ["partial", "Partial barrier (1 to 99% passable)"], ["assumed", "Unknown, modeled as 33% passable"], ["unknown", "Unknown"], ["na", "Not applicable (N/A)"], ["none", "Not a barrier (100% passable)"]];
 var NO_REASON = "No reason recorded";
+var NO_METHOD = "No method recorded";
+function methKeyP(p){ var m = String(p.survey_method || "").trim(); if (m) return m; var ft = String(p.ftype || ""); return /\bdam\b/i.test(ft) ? "Dam assessment" : /natural/i.test(ft) ? "Natural barrier assessment" : /non culvert/i.test(ft) ? "Non culvert crossing assessment" : /diversion/i.test(ft) ? "Diversion assessment" : NO_METHOD; }
 var PASS_SHORT = { total:"Total", partial:"Partial", none:"Not a barrier", unknown:"Unknown", assumed:"Unknown, modeled as 33%", na:"N/A" };
 function passKey(v){ if (!isNum(v)) return "unknown"; if (v <= 0) return "total"; if (v >= 100) return "none"; return "partial"; }
 // what a barrier's passability is, as one of: total, partial, none, assumed, unknown, na
@@ -1456,7 +1476,7 @@ function passKeyP(p){
 var NO_WS = "Not in a mapped watershed";
 var sbPolys = [], sbNames = {};
 function defaultFilters(){
-  return { q:"", tiers:{top:true,high:true,med:true,low:true}, min:null, max:null, ownersOff:{}, ftypes:{}, pass:{}, reason:{}, ws:{}, rc:{}, rest:{}, cons:{}, use:{},
+  return { q:"", tiers:{top:true,high:true,med:true,low:true}, min:null, max:null, ownersOff:{}, ftypes:{}, pass:{}, reason:{}, meth:{}, ws:{}, rc:{}, rest:{}, cons:{}, use:{},
            pot:{}, sPreset:"", sFrom:null, sTo:null, fMin:null, fMax:null, nat:false, eofu:false, nfb:false, recheck:{}, ds:"", uh:null, u0:null, sb:{} };
 }
 function onKeys(o){ return Object.keys(o).filter(function(k){ return o[k]; }); }
@@ -1472,6 +1492,8 @@ function activeChips(st){
   if (pa.length) c.push({ key:"pass", label:"Passability: " + pa.map(function(k){ return PASS_SHORT[k] || k; }).join(", ") });
   var brk = onKeys(st.reason);
   if (brk.length) c.push({ key:"reason", label:"Barrier reason: " + (brk.length <= 2 ? brk.join(" or ") : brk.length + " reasons") });
+  var mk = onKeys(st.meth);
+  if (mk.length) c.push({ key:"meth", label:"Survey method: " + (mk.length <= 2 ? mk.join(" or ") : mk.length + " methods") });
   var wk = onKeys(st.ws);
   if (wk.length) c.push({ key:"ws", label:"Watershed: " + (wk.length <= 2 ? wk.join(" or ") : wk.length + " watersheds") });
   var rck = onKeys(st.rc);
@@ -1512,7 +1534,7 @@ function recheckTokens(p){ return typeof p.recheck === "string" && p.recheck ? p
 function applyFilters(items, st, now){
   now = now || Date.now();
   var yr = 365.25 * 864e5;
-  var potKeys = onKeys(st.pot), useKeys = onKeys(st.use), ftKeys = onKeys(st.ftypes), paKeys = onKeys(st.pass), brKeys = onKeys(st.reason), rsKeys = onKeys(st.rest), cnKeys = onKeys(st.cons), wsKeys = onKeys(st.ws), rcKeys = onKeys(st.rc), sbKeys = onKeys(st.sb), rkKeys = onKeys(st.recheck);
+  var potKeys = onKeys(st.pot), useKeys = onKeys(st.use), ftKeys = onKeys(st.ftypes), paKeys = onKeys(st.pass), brKeys = onKeys(st.reason), mtKeys = onKeys(st.meth), rsKeys = onKeys(st.rest), cnKeys = onKeys(st.cons), wsKeys = onKeys(st.ws), rcKeys = onKeys(st.rc), sbKeys = onKeys(st.sb), rkKeys = onKeys(st.recheck);
   var q = st.q.trim().toLowerCase();
   return items.filter(function(it){
     var p = it.p;
@@ -1523,6 +1545,7 @@ function applyFilters(items, st, now){
     if (ftKeys.length && !(it.types || typeTokens(p.ftype)).some(function(t){ return st.ftypes[t]; })) return false;
     if (paKeys.length && !st.pass[passKeyP(p)]) return false;
     if (brKeys.length && !st.reason[p.barrier_reason || NO_REASON]) return false;
+    if (mtKeys.length && !st.meth[methKeyP(p)]) return false;
     if (wsKeys.length && !st.ws[p.watershed || NO_WS]) return false;
     if (rcKeys.length && !(it.reach && st.rc[reachKey(it.reach)])) return false;
     if (sbKeys.length && !st.sb[p.huc12 || ""]) return false;
@@ -1584,6 +1607,7 @@ function encodeState(st, extra){
   var fkk = onKeys(st.ftypes); if (fkk.length) p.set("ft", fkk.join("|"));
   var pak = onKeys(st.pass); if (pak.length) p.set("pa", pak.join(","));
   var brk2 = onKeys(st.reason); if (brk2.length) p.set("br", brk2.join("|"));
+  var smk = onKeys(st.meth); if (smk.length) p.set("sm", smk.join("|"));
   var wsk = onKeys(st.ws); if (wsk.length) p.set("ws", wsk.join("|"));
   var rck2 = onKeys(st.rc); if (rck2.length) p.set("rc", rck2.join("|"));
   var rpk = onKeys(st.rest); if (rpk.length) p.set("rp", rpk.join("|"));
@@ -1623,6 +1647,7 @@ function decodeState(str){
   (p.get("cp") || "").split("|").forEach(function(k){ if (k) st.cons[k.toLowerCase()] = true; });
   (p.get("pa") || "").split(",").forEach(function(k){ if (/^(total|partial|none|unknown|assumed|na)$/.test(k)) st.pass[k] = true; });
   (p.get("br") || "").split("|").forEach(function(k){ if (k) st.reason[k] = true; });
+  (p.get("sm") || "").split("|").forEach(function(k){ if (k) st.meth[k] = true; });
   (p.get("use") || "").split(",").forEach(function(k){ if (k) st.use[k] = true; });
   (p.get("pot") || "").split(",").forEach(function(k){ if (k) st.pot[k] = true; });
   var sp = p.get("sp"); if (sp && /^(2|5|10|older10|none)$/.test(sp)) st.sPreset = sp;
@@ -1860,7 +1885,7 @@ function overviewHtml(it, conn){
   h += naturalHtml(p);
   // when and how well the site was looked at: closed by default, the survey year stays visible
   var sd = fieldVal(fieldByKey("survey_date"), p), yr = sd && /^\d{4}/.test(sd) ? sd.slice(0, 4) : null;
-  var svy = criteriaHtml(p) + detailRows(p, ["survey_method"], [], OV_LABELS)
+  var mk = methKeyP(p), svy = criteriaHtml(p) + (mk !== NO_METHOD ? '<div class="drow"><span class="k">Survey method</span><span class="v">' + esc(mk) + "</span></div>" : "") + (p.xing_type ? '<div class="drow"><span class="k">Crossing type</span><span class="v">' + esc(p.xing_type) + "</span></div>" : "") + (p.fishway ? '<div class="drow"><span class="k">Fishway present</span><span class="v">' + esc(p.fishway) + "</span></div>" : "") + (p.xing_desc ? '<div class="drow" style="display:block"><span class="k">Description</span><p class="note" style="margin:4px 0 0">' + esc(p.xing_desc) + "</p></div>" : "") + (p.xing_comments ? '<div class="drow" style="display:block"><span class="k">WDFW comments</span><p class="note" style="margin:4px 0 0">' + esc(p.xing_comments) + "</p></div>" : "")
     + (sd ? detailRows(p, ["survey_date"], [], OV_LABELS) : '<div class="drow"><span class="k">Last surveyed</span><span class="v">Not recorded</span></div>')
     + detailRows(p, ["recheck", "road_fill"], [], OV_LABELS);
   h += '<details class="dsec svy"><summary><span>WDFW survey</span><span class="svs">' + (yr ? "Surveyed " + esc(yr) : "No survey date") + '<i class="chev" aria-hidden="true"></i></span></summary>' + svy + "</details>";
@@ -3866,7 +3891,7 @@ function refresh(){
   writeHash();
 }
 function refreshSoon(){ clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 120); }
-var FG_MAP = { tier:"tier", score:"score", pass:"pass", reason:"pass", own:"own", survey:"survey", dates:"survey", pot:"sp", use:"sp", fill:"ftype", ftype:"ftype", ws:"area", rc:"hab", rest:"hab", cons:"hab", ds:"net", uh:"net", u0:"net", nat:"ftype", eofu:"ftype", nfb:"ftype", recheck:"survey", sb:"area" };
+var FG_MAP = { tier:"tier", score:"score", pass:"pass", reason:"pass", meth:"survey", own:"own", survey:"survey", dates:"survey", pot:"sp", use:"sp", fill:"ftype", ftype:"ftype", ws:"area", rc:"hab", rest:"hab", cons:"hab", ds:"net", uh:"net", u0:"net", nat:"ftype", eofu:"ftype", nfb:"ftype", recheck:"survey", sb:"area" };
 function chipValue(c){ return c.label.replace(/^[^:]*:\s*/, "").replace(/^(Score|Road fill|Surveyed)\s+/, ""); }
 function updateGroupSummaries(){
   var by = {};
@@ -3921,6 +3946,7 @@ function clearFilter(key){
   else if (key === "ftype") st.ftypes = {};
   else if (key === "pass") st.pass = {};
   else if (key === "reason") st.reason = {};
+  else if (key === "meth") st.meth = {};
   else if (key === "ws") st.ws = {};
   else if (key === "rc") st.rc = {};
   else if (key === "rest") st.rest = {};
@@ -3938,6 +3964,7 @@ function syncUi(){
   renderFtChips(); renderFtList(); syncHist();
   document.querySelectorAll("#passBox input").forEach(function(i){ i.checked = !!st.pass[i.dataset.key]; });
   renderBrList(); renderBrChips();
+  renderSmList(); renderSmChips();
   document.querySelectorAll("#wsBox input").forEach(function(i){ i.checked = !!st.ws[i.dataset.key]; });
   document.querySelectorAll("#restBox input").forEach(function(i){ i.checked = !!st.rest[i.dataset.key]; });
   document.querySelectorAll("#consBox input").forEach(function(i){ i.checked = !!st.cons[i.dataset.key]; });
@@ -3950,6 +3977,7 @@ function syncUi(){
   renderRkList(); renderRkChips();
   document.querySelectorAll('input[name="dsOpt"]').forEach(function(r){ r.checked = r.value === st.ds; });
   $("uhMin").value = st.uh === null ? "" : st.uh; $("u0Min").value = st.u0 === null ? "" : st.u0;
+  upSync(true);
   document.querySelectorAll("#sbBox input").forEach(function(i){ i.checked = !!st.sb[i.dataset.key]; });
   document.querySelectorAll("#tierBox input").forEach(function(i){ i.checked = !!st.tiers[i.dataset.key]; });
   document.querySelectorAll("#ownerBox input").forEach(function(i){ i.checked = !st.ownersOff[i.dataset.key]; });
@@ -3980,6 +4008,13 @@ function buildFilterUi(){
   });
   var rcount = {};
   items.forEach(function(it){ var r = it.p.barrier_reason || NO_REASON; rcount[r] = (rcount[r] || 0) + 1; });
+  var mcount = {};
+  items.forEach(function(it){ var m = methKeyP(it.p); mcount[m] = (mcount[m] || 0) + 1; });
+  var MORD = ["Level A", "Level B", "Dam assessment", "Natural barrier assessment", "Non culvert crossing assessment", "Diversion assessment"], mrank = function(k){ var i = MORD.indexOf(k); return k === NO_METHOD ? 99 : (i < 0 ? 10 : i); };
+  var mkeys = Object.keys(mcount).sort(function(a, b){ return mrank(a) - mrank(b) || a.localeCompare(b); });
+  $("methHead").hidden = mkeys.length < 2; $("methBox").hidden = mkeys.length < 2;
+  smOpts = mkeys.map(function(k){ return { key:k, tag:"", count:mcount[k] }; });
+  renderSmList(); renderSmChips();
   var FIXED_REASONS = [["Slope", "Level A"], ["WS Drop", "Level A"], ["Depth", "Level B"], ["Velocity", "Level B"]];
   var fixedNames = FIXED_REASONS.map(function(f){ return f[0]; });
   var others = Object.keys(rcount).filter(function(r){ return fixedNames.indexOf(r) < 0; })
@@ -4133,6 +4168,67 @@ $("brInput").addEventListener("keydown", function(e){
   }
 });
 document.addEventListener("click", function(ev){ if (!ev.target.isConnected) return; if (!$("brList").hidden && !ev.target.closest("#brCombo")) openBr(false); });
+
+/* survey method: the same kind of combo box. Level A and Level B first */
+var smOpts = [], smActive = -1;
+function smShown(){
+  var q = $("smInput").value.trim().toLowerCase();
+  return smOpts.filter(function(o){ return !q || o.key.toLowerCase().indexOf(q) !== -1; });
+}
+function renderSmList(){
+  var ul = $("smList"), shown = smShown();
+  ul.innerHTML = "";
+  if (smActive >= shown.length) smActive = shown.length - 1;
+  shown.forEach(function(o, i){
+    var li = document.createElement("li");
+    li.id = "smopt-" + i; li.className = "mc-opt" + (i === smActive ? " act" : ""); li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", String(!!st.meth[o.key])); li.dataset.key = o.key;
+    li.innerHTML = '<span class="mc-check" aria-hidden="true"></span><span class="mc-lab">' + esc(o.key) + (o.tag ? ' <span style="opacity:.65;font-size:.85em">(' + esc(o.tag) + ")</span>" : "") + '</span><span class="n">' + o.count + "</span>";
+    ul.appendChild(li);
+  });
+  if (!shown.length){ var none = document.createElement("li"); none.className = "mc-none"; none.setAttribute("role", "presentation"); none.textContent = "No matching method"; ul.appendChild(none); }
+  if (smActive >= 0 && !$("smList").hidden) $("smInput").setAttribute("aria-activedescendant", "smopt-" + smActive); else $("smInput").removeAttribute("aria-activedescendant");
+}
+function renderSmChips(){
+  var box = $("smChips"); box.innerHTML = "";
+  onKeys(st.meth).forEach(function(k){
+    var el = document.createElement("span"); el.className = "mc-chip";
+    el.innerHTML = "<span>" + esc(k) + '</span><button type="button" data-rm="' + esc(k) + '" aria-label="Remove ' + esc(k) + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>';
+    box.appendChild(el);
+  });
+}
+function openSm(open){
+  $("smList").hidden = !open; $("smInput").setAttribute("aria-expanded", String(open));
+  if (!open){ smActive = -1; $("smInput").removeAttribute("aria-activedescendant"); } else renderSmList();
+}
+function toggleSm(key){
+  if (st.meth[key]) delete st.meth[key]; else st.meth[key] = true;
+  renderSmList(); renderSmChips(); refresh();
+}
+$("smInput").addEventListener("focus", function(){ openSm(true); });
+$("smInput").addEventListener("click", function(){ openSm(true); });
+$("smInput").addEventListener("input", function(){ smActive = 0; openSm(true); });
+$("smToggle").addEventListener("click", function(){ if ($("smList").hidden){ $("smInput").focus(); openSm(true); } else openSm(false); });
+$("smList").addEventListener("mousedown", function(e){ e.preventDefault(); });
+$("smList").addEventListener("click", function(ev){ var li = ev.target.closest("li[data-key]"); if (li) toggleSm(li.dataset.key); });
+$("smChips").addEventListener("click", function(ev){ var b = ev.target.closest("button[data-rm]"); if (b){ delete st.meth[b.dataset.rm]; renderSmList(); renderSmChips(); refresh(); } });
+$("smInput").addEventListener("keydown", function(e){
+  var shown = smShown();
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault();
+    if ($("smList").hidden) openSm(true);
+    smActive = shown.length ? (e.key === "ArrowDown" ? (smActive + 1) % shown.length : (smActive <= 0 ? shown.length - 1 : smActive - 1)) : -1;
+    renderSmList();
+    var el = $("smopt-" + smActive); if (el && el.scrollIntoView) el.scrollIntoView({ block:"nearest" });
+  } else if (e.key === "Enter"){
+    if (!$("smList").hidden && shown[smActive]){ e.preventDefault(); toggleSm(shown[smActive].key); }
+  } else if (e.key === "Escape"){
+    if (!$("smList").hidden){ e.preventDefault(); e.stopPropagation(); openSm(false); }
+  } else if (e.key === "Backspace" && !this.value){
+    var ks = onKeys(st.meth); if (ks.length){ delete st.meth[ks[ks.length - 1]]; renderSmList(); renderSmChips(); refresh(); }
+  }
+});
+document.addEventListener("click", function(ev){ if (!ev.target.isConnected) return; if (!$("smList").hidden && !ev.target.closest("#smCombo")) openSm(false); });
 
 /* WDFW recheck flag: the same kind of combo box */
 var rkOpts = [], rkActive = -1;
@@ -4290,12 +4386,41 @@ function buildExtraFilters(){
   var withUp = items.filter(function(it){ return isNum(it.p.us_dist); }).length;
   $("uhBlock").hidden = !withUp;
   $("netGroup").hidden = !withDs.length && !withUp;
-  if (withUp) $("uhNote").textContent = "From the model run. " + withUp + " of " + items.length + " barriers have a value. Barriers without one are hidden while a minimum is set.";
+  if (withUp) $("uhNote").textContent = "From the model run. " + (withUp === items.length ? "Every barrier has a value." : withUp + " of " + items.length + " barriers have a value. Barriers without one are hidden while a minimum is set.") + " The next total barrier measure is the habitat a fix would open, so it is the better one to start with.";
+  upPresets(); upSync();
 }
 $("hideNat").addEventListener("change", function(){ st.nat = this.checked; refresh(); });
 $("onlyEofu").addEventListener("change", function(){ st.eofu = this.checked; refresh(); });
 $("onlyNfb").addEventListener("change", function(){ st.nfb = this.checked; refresh(); });
 document.querySelectorAll('input[name="dsOpt"]').forEach(function(r){ r.addEventListener("change", function(){ if (this.checked){ st.ds = this.value; refresh(); } }); });
+var UP_PRE = [0.5, 1, 2, 5], UP_PAIRS = [["u0Pre", "u0Min", "us_dist_0pass"], ["uhPre", "uhMin", "us_dist"]];
+function upPresets(){
+  if (typeof UP_PAIRS === "undefined" || !UP_PAIRS) return;
+  UP_PAIRS.forEach(function(c){
+    var h = '<option value="">Any</option>';
+    UP_PRE.forEach(function(v){ var n = items.filter(function(it){ return isNum(it.p[c[2]]) && it.p[c[2]] >= v; }).length; h += '<option value="' + v + '">' + v + ' miles or more (' + n + ')</option>'; });
+    $(c[0]).innerHTML = h + '<option value="custom">Custom</option>';
+  });
+}
+function upSync(reset){
+  if (typeof UP_PAIRS === "undefined" || !UP_PAIRS) return;
+  UP_PAIRS.forEach(function(c){
+    var v = $(c[1]).value, sel = $(c[0]);
+    if (reset) sel.dataset.custom = "";
+    sel.value = v === "" ? "" : (UP_PRE.indexOf(Number(v)) >= 0 ? String(Number(v)) : "custom");
+    if (sel.value !== "custom" && sel.dataset.custom === "1") sel.value = "custom";
+    $(c[1]).hidden = sel.value !== "custom";
+  });
+}
+UP_PAIRS.forEach(function(c){
+  $(c[0]).addEventListener("change", function(){
+    var inp = $(c[1]);
+    if (this.value === "custom"){ this.dataset.custom = "1"; inp.hidden = false; inp.focus(); return; }
+    this.dataset.custom = ""; inp.value = this.value; inp.hidden = true;
+    inp.dispatchEvent(new Event("input"));
+  });
+  $(c[1]).addEventListener("input", function(){ if (!this.hidden) $(c[0]).dataset.custom = "1"; });
+});
 $("uhMin").addEventListener("input", function(){ st.uh = this.value === "" || !isFinite(Number(this.value)) ? null : Math.max(0, Number(this.value)); refreshSoon(); });
 $("u0Min").addEventListener("input", function(){ st.u0 = this.value === "" || !isFinite(Number(this.value)) ? null : Math.max(0, Number(this.value)); refreshSoon(); });
 $("fMin").addEventListener("input", function(){ st.fMin = this.value === "" ? null : Number(this.value); refreshSoon(); });
@@ -4941,7 +5066,7 @@ var HELP_CARDS = [
   { g:"Finding barriers", k:"finder", t:"Search and list", x:"Search by barrier ID, stream, tributary or place. The list is ordered by score and can be re-sorted with the menu above it.", w:"Left panel." },
   { g:"Finding barriers", k:"filters", t:"Filters", x:"Narrow the list by priority tier, score, passability, network, feature type, watershed, species, ownership and survey date. Active filters appear as chips below the search box.", w:"Left panel, Filters button." },
   { g:"Finding barriers", k:"shortlist", t:"Saved barriers", x:"Select the star on a barrier to save it, then choose Saved to view only those barriers in the list and on the map. Saved barriers can be downloaded as a CSV or shared by link, and they are kept in this browser.", w:"Star on each list row and in the barrier panel, and the Saved button beside Filters." },
-  { g:"Finding barriers", k:"notes", t:"Personal notes", x:"Write private, timestamped notes on any barrier, whether or not it is saved. Each note records the barrier rank when it was written, so you can see later how the rank changed, and the search box also finds words inside your notes. Notes can be edited or deleted. They are kept in this browser only and are not sent to SPSSEG, so use Back up notes to save a file, and Restore from backup to bring them back or move them to another computer. In Chrome and Edge on a computer, Save automatically to a file keeps a file up to date after every change, and the browser asks for permission again on each visit, so choose Reconnect file to keep saving. To share one barrier, use Share this barrier to copy them as text, email them, or send them as a small file that the other person opens with Restore from backup. To share every note, send a full backup. A CSV download is also available.", w:"Notes tab in the barrier panel." },
+  { g:"Finding barriers", k:"notes", t:"Personal notes", x:"Write private, timestamped notes on any barrier, whether or not it is saved. Each note records the barrier rank when it was written, so you can see later how the rank changed, and the search box also finds words inside your notes. Notes can be edited or deleted. They are kept in this browser only and are not sent to SPSSEG, so use Back up to save a file, and Restore to bring them back or move them to another computer. In Chrome and Edge on a computer, Use my notes file keeps a file up to date after every change, and the browser asks for permission again on each visit, so choose Reconnect file to keep saving. To share one barrier, use Share this barrier to copy them as text, email them, or send them as a small file that the other person opens with Restore. To share every note, send a full backup. A CSV download is also available.", w:"Notes tab in the barrier panel." },
   { g:"Finding barriers", k:"notesfilter", t:"Barriers with notes", x:"A small note icon beside a barrier ID in the list means you have written notes on it. Choose Notes beside Saved to view only those barriers in the list and on the map.", w:"Notes button beside Saved." },
   { g:"Finding barriers", k:"lastrun", t:"Changes since the last run", x:"When the previous run is available, barriers that were not part of it are tagged New. Turning on Show rank changes beside Sort by also marks barriers that moved up or down the ranking, and the Score tab compares rank and score with the last run. Sorting by biggest change lists the largest moves first. Barriers from the last run that are no longer in the model are listed in a running No longer in the model list under the Sort by row, with a CSV download.", w:"Sort by row." },
   { g:"Finding barriers", k:"table", t:"Table", x:"All barriers in one sortable table, with a spreadsheet download.", w:"Top right, Table button." },
@@ -5336,7 +5461,7 @@ function notesRender(){
   var lock = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var h = '<p class="nt-priv">' + lock + '<span>Private notes on barrier ' + esc(id) + '. Kept on this device only.</span></p>' +
     '<div class="nt-form nt-compose"><textarea id="ntText" rows="2" placeholder="What did you see here, or what should be checked next?" aria-label="New note for barrier ' + esc(id) + '">' + esc(draft) + '</textarea>' +
-    '<div class="nt-act"><button type="button" class="btn main" id="ntAdd"' + (draft.trim() ? "" : " disabled") + '>Add note</button><span class="nt-hint">Ctrl or Cmd and Enter</span></div></div>';
+    '<div class="nt-act"><button type="button" class="btn main" id="ntAdd"' + (draft.trim() ? "" : " disabled") + '>Add note</button></div></div>';
   if (!list.length) h += '<div class="nt-empty" id="ntNone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><b>No notes on this barrier yet</b><span>Jot down field observations, landowner contacts or follow ups. Each note keeps the date and the rank at the time.</span></div>';
   else h += '<ul class="nt-list" aria-label="Notes on barrier ' + esc(id) + ', newest first">' + list.map(function(n){
     var full = notesStamp(n.t);
@@ -5349,22 +5474,26 @@ function notesRender(){
     '<li><b>Date and rank.</b> Each note keeps the time you wrote it and the barrier rank then, so you can see later whether it moved.</li>' +
     '<li><b>Finding notes.</b> The search box matches words inside notes. The Notes button beside Saved lists only barriers you have written on.</li>' +
     '<li><b>Keeping notes safe.</b> Notes live in this browser and are lost if its data is cleared. Back them up, or save automatically to a file.</li>' +
-    '<li><b>Sharing.</b> Use Share this barrier to copy its notes as text, email them, or send them as a file the other person opens with Restore from backup. To share every note, send a full backup.</li></ul></details>';
+    (nfSupported ? '<li><b>Saving to a file.</b> Under Manage, choose Use my notes file. It saves after every change. No file yet? <button type="button" class="nt-quiet nt-inline" id="ntStarter">Get a starter file</button>, move it to a folder that is backed up, then choose it.</li>' : "") +
+    '<li><b>Sharing.</b> Use Share this barrier to copy its notes as text, email them, or send them as a file the other person opens with Restore. To share every note, send a full backup.</li></ul></details>';
   /* manage: one quiet row with a status, and the tools inside */
   var chipCls = "", chip;
-  if (nfSupported && nfState === "ok"){ chipCls = "ok"; chip = "Saved to " + esc(nfHandle.name); }
+  if (nfSupported && nfState === "ok"){ chipCls = "ok"; chip = esc(nfSaveLabel()); }
   else if (nfSupported && nfState === "needs"){ chipCls = "warn"; chip = "Reconnect to keep saving"; }
+  else if (nfSupported && nfState === "blocked"){ chipCls = "warn"; chip = "Notes file not recognised"; }
   else if (!total){ chip = "Backup and restore"; }
   else if (notesBackupDue()){ chipCls = "warn"; chip = "Not backed up yet"; }
   else { chipCls = "ok"; chip = "Last backup " + esc(notesAgo(notesLastBackup())).toLowerCase(); }
   h += '<div class="nt-manage-row"><details class="nt-manage" id="ntManage"' + (notesManageOpen ? " open" : "") + '><summary><span class="dot ' + chipCls + '"></span><span>' + chip + '</span><span class="sp"></span><span class="nt-more">Manage</span></summary><div class="nt-mbody">' +
-    (nfSupported && nfState === "none" ? '<button type="button" class="btn main nt-auto" id="ntAuto">Save automatically to a file</button><p class="note nt-warnhint">Chrome and Edge will warn that this site can see edits to that file. The access covers only that one file.</p>' : "") +
-    '<div class="nt-tools">' + (nfSupported && nfState !== "none" ? '<button type="button" class="btn" id="ntAutoOff">Stop saving to file</button>' : "") + (total ? '<button type="button" class="btn" id="ntBackup">Back up all notes</button><button type="button" class="btn" id="ntCsv">Download all as CSV</button>' : "") + '<button type="button" class="btn" id="ntRestore">Restore from backup</button><input type="file" id="ntFile" accept=".json,application/json" hidden></div>' +
-    '<p class="note">' + (total ? total + " note" + (total === 1 ? "" : "s") + " on " + nb + " barrier" + (nb === 1 ? "" : "s") + ". " : "") +
-    (nfSupported && nfState === "ok" ? "Every change is written to " + esc(nfHandle.name) + ". Keep that file in a folder that is backed up, such as OneDrive or Google Drive." :
+    '<div class="nt-tools">' + (total ? '<button type="button" class="btn main" id="ntBackup">' + (nfState === "ok" ? "Save a copy" : "Back up") + '</button>' : "") + '<button type="button" class="btn" id="ntRestore">Restore</button><input type="file" id="ntFile" accept=".json,application/json" hidden>' + (total ? '<button type="button" class="btn" id="ntCsv">Export CSV</button>' : "") + '</div>' +
+    (nfSupported && (nfState === "none" || nfState === "blocked") ? '<button type="button" class="btn nt-auto" id="ntAuto">Use my notes file</button>' : "") +
+    '<div class="nt-snaps" id="ntSnaps"></div>' +
+    (nfSupported && nfState !== "none" ? '<div class="nt-links"><button type="button" class="nt-quiet" id="ntEarlier">Previous versions</button><button type="button" class="nt-quiet" id="ntAutoOff">Stop saving to file</button></div>' : "") +
+    (nfSupported && nfState === "none" ? "" : '<p class="note">' +
+    (nfSupported && nfState === "ok" ? "Saving to " + esc(nfHandle.name) + ". Keep it in a folder that is backed up, and use it on one computer at a time." :
+     nfSupported && nfState === "blocked" ? "The file you chose is not a notes file, so nothing was written to it. Choose a notes file, or get a starter file from How notes work." :
      nfSupported && nfState === "needs" ? "The browser asks for permission again after each visit. Choose Reconnect file to keep saving to " + esc(nfHandle.name) + "." :
-     nfSupported ? "Notes live only in this browser and are lost if its data is cleared. Back them up, or save automatically to a file." :
-     "Notes live only in this browser and are lost if its data is cleared. Use Back up notes to keep a copy. Automatic saving to a file works in Chrome and Edge on a computer.") + '</p></div></details>' +
+     "Notes live only in this browser and are lost if its data is cleared. Use Back up to keep a copy. Automatic saving to a file works in Chrome and Edge on a computer.") + '</p>') + '</div></details>' +
     (nfSupported && nfState === "needs" ? '<button type="button" class="btn main nt-rc" id="ntReconnect">Reconnect file</button>' : "") + '</div>';
   var fu = feedbackUrlFor(selected);
   h += '<p class="nt-foot">' + lock + '<span>SPSSEG cannot see your notes.' + (fu ? ' To tell SPSSEG about a problem, <a class="fblink" href="' + esc(fu) + '" target="_blank" rel="noopener">report a problem with this barrier</a>.' : "") + "</span></p>";
@@ -5507,42 +5636,140 @@ function notesRestore(file){
   };
   r.readAsText(file);
 }
-/* automatic saving to a file the person picks (Chrome and Edge on a computer). The file handle is kept in IndexedDB. Other browsers use Back up notes. */
+/* automatic saving to a file the person picks (Chrome and Edge on a computer). The file handle is kept in IndexedDB. Other browsers use Back up. */
 var nfSupported = !!(window.showSaveFilePicker && window.indexedDB);
-var nfHandle = null, nfState = "none", nfTimer = null;
+var nfHandle = null, nfState = "none", nfTimer = null, nfSnapDone = false, nfLastSaved = null;
+function nfSaveLabel(){
+  var n = Object.keys(notes).reduce(function(a, k){ return a + (notes[k] ? notes[k].length : 0); }, 0);
+  return "Saved" + (nfLastSaved ? " " + nfClock(nfLastSaved) : "") + (n ? ", " + n + " note" + (n === 1 ? "" : "s") : "");
+}
+function nfClock(d){ return d.toLocaleTimeString([], { hour:"numeric", minute:"2-digit" }); }
+function nfStamp(){
+  var sp = document.querySelector("#ntManage summary span:nth-child(2)");
+  if (sp && nfState === "ok" && nfHandle) sp.textContent = nfSaveLabel();
+}
+/* nfState: none (not set up), ok (saving), needs (waiting for one click to reconnect), blocked (file is not a notes file, never written) */
 function nfDb(){
   return new Promise(function(res, rej){
-    var q = indexedDB.open("wria14_notes_db", 1);
-    q.onupgradeneeded = function(){ q.result.createObjectStore("h"); };
+    var q = indexedDB.open("wria14_notes_db", 2);
+    q.onupgradeneeded = function(){
+      var db = q.result;
+      if (!db.objectStoreNames.contains("h")) db.createObjectStore("h");
+      if (!db.objectStoreNames.contains("s")) db.createObjectStore("s");
+    };
     q.onsuccess = function(){ res(q.result); };
     q.onerror = function(){ rej(q.error); };
   });
 }
-function nfIdb(mode, fn){
+function nfIdb(mode, fn, store){
+  store = store || "h";
   return nfDb().then(function(db){ return new Promise(function(res, rej){
-    var tx = db.transaction("h", mode), st = tx.objectStore("h"), rq = fn(st);
+    var tx = db.transaction(store, mode), st = tx.objectStore(store), rq = fn(st);
     tx.oncomplete = function(){ res(rq ? rq.result : undefined); db.close(); };
     tx.onerror = function(){ rej(tx.error); db.close(); };
   }); });
 }
 function nfJson(){ return JSON.stringify({ app:"wria14_notes", version:1, exported:new Date().toISOString(), notes:notes }, null, 1); }
+/* Look at the file before anything is written to it. kind: empty, valid, invalid or error */
+function nfCheck(h){
+  return h.getFile().then(function(f){ return f.text(); }).then(function(t){
+    if (!t.trim()) return { kind:"empty", text:t };
+    var d; try { d = JSON.parse(t); } catch (e) { return { kind:"invalid", text:t }; }
+    if (!d || d.app !== "wria14_notes" || !d.notes || typeof d.notes !== "object") return { kind:"invalid", text:t };
+    return { kind:"valid", text:t, data:d };
+  }, function(){ return { kind:"error" }; });
+}
+/* Keep the last 10 versions of the notes file in this browser, taken before the first write of each visit */
+function nfSnapshot(text){
+  if (nfSnapDone || !text) return Promise.resolve();
+  nfSnapDone = true;
+  return nfIdb("readwrite", function(st){ return st.put(text, new Date().toISOString()); }, "s").then(function(){
+    return nfIdb("readonly", function(st){ return st.getAllKeys(); }, "s");
+  }).then(function(keys){
+    keys = (keys || []).sort();
+    var drop = keys.slice(0, Math.max(0, keys.length - 10));
+    if (!drop.length) return;
+    return nfIdb("readwrite", function(st){ drop.forEach(function(k){ st.delete(k); }); }, "s");
+  }).catch(function(){});
+}
+function nfEarlier(){
+  var host = $("ntSnaps"); if (!host) return;
+  if (host.childNodes.length){ host.innerHTML = ""; return; }
+  nfIdb("readonly", function(st){ return st.getAllKeys(); }, "s").then(function(keys){
+    keys = (keys || []).sort().reverse();
+    if (!keys.length){ host.innerHTML = '<p class="note">No earlier versions have been kept yet. One is saved at the start of each visit.</p>'; return; }
+    host.innerHTML = '<p class="note">Saved at the start of each visit. Choose one to download, then use Restore.</p>' + keys.map(function(k){
+      return '<button type="button" class="btn" data-snap="' + esc(k) + '">' + esc(new Date(k).toLocaleString([], { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" })) + '</button>';
+    }).join("");
+  }, function(){ host.innerHTML = '<p class="note">Could not read earlier versions.</p>'; });
+}
+function nfDownloadSnap(k){
+  nfIdb("readonly", function(st){ return st.get(k); }, "s").then(function(t){
+    if (!t) return;
+    downloadText(t, "application/json", "wria14_notes_earlier_" + notesFileStamp(new Date(k)) + ".json");
+    status("Downloaded that version. Use Restore to bring it in.", 7000);
+  });
+}
+var nfSynced = null;
+function nfCount(o){ return Object.keys(o || {}).reduce(function(a, k){ return a + (Array.isArray(o[k]) ? o[k].length : 0); }, 0); }
+/* Every write first re-reads the file. If someone else changed it, or this browser would drop more than one note the file has, the file's notes are added here first, so a write can only add or change notes, never wipe them. */
 function nfWrite(){
   if (!nfHandle || nfState !== "ok") return Promise.resolve(false);
-  return nfHandle.createWritable().then(function(w){
-    return w.write(nfJson()).then(function(){ return w.close(); });
-  }).then(function(){
-    try { localStorage.setItem(NOTES_BK, new Date().toISOString()); } catch (e) {}
-    return true;
-  }, function(){ nfState = "needs"; notesRender(); status("Could not write the notes file. Choose Reconnect file in the Notes tab.", 6000); return false; });
+  return nfCheck(nfHandle).then(function(c){
+    if (c.kind === "invalid"){
+      nfState = "blocked"; notesRender();
+      status("The notes file is no longer a notes file, so nothing was written to it.", 8000);
+      return false;
+    }
+    if (c.kind === "error"){
+      nfState = "needs"; notesRender();
+      status("Could not read the notes file. Nothing was changed. Choose Reconnect file.", 7000);
+      return false;
+    }
+    var pre = Promise.resolve();
+    if (c.kind === "valid"){
+      var changed = JSON.stringify(c.data.notes) !== nfSynced, fc = nfCount(c.data.notes);
+      if (changed || nfCount(notes) < fc - 1){
+        pre = nfSnapshot(c.text).then(function(){
+          var res = notesMergeData(c.data);
+          if (res && (res.added || res.updated)){
+            notesSave(); notesCount(); if (selected) notesRender();
+            status("Added " + res.added + " note" + (res.added === 1 ? "" : "s") + " from the file that were missing here" + (res.updated ? " and updated " + res.updated : "") + ".", 7000);
+          }
+        });
+      }
+    }
+    return pre.then(function(){
+      return nfHandle.createWritable().then(function(w){
+        return w.write(nfJson()).then(function(){ return w.close(); });
+      }).then(function(){
+        nfSynced = JSON.stringify(JSON.parse(JSON.stringify(notes)));
+        try { localStorage.setItem(NOTES_BK, new Date().toISOString()); } catch (e) {}
+        nfLastSaved = new Date(); nfStamp();
+        return true;
+      });
+    });
+  }).catch(function(){ nfState = "needs"; notesRender(); status("Could not write the notes file. Choose Reconnect file in the Notes tab.", 6000); return false; });
 }
 function notesFileQueue(){
   if (!nfHandle || nfState !== "ok") return;
   clearTimeout(nfTimer); nfTimer = setTimeout(nfWrite, 600);
 }
-function nfReadMerge(){
-  return nfHandle.getFile().then(function(f){ return f.text(); }).then(function(t){
-    if (!t.trim()) return null;
-    try { return notesMergeData(JSON.parse(t)); } catch (e) { return null; }
+/* One safe sequence used by first setup, page load and reconnect: check, keep a copy, merge, then write */
+function nfAttach(){
+  return nfCheck(nfHandle).then(function(c){
+    if (c.kind === "invalid"){
+      nfState = "blocked";
+      status("That file is not a notes file, so it was left untouched. Choose a different file.", 8000);
+      return false;
+    }
+    if (c.kind === "error"){
+      nfState = "needs";
+      status("Could not read the notes file. Nothing was changed. Try Reconnect file again.", 7000);
+      return false;
+    }
+    nfState = "ok"; nfSynced = null;
+    return nfSnapshot(c.kind === "valid" ? c.text : "").then(nfWrite);
   });
 }
 function nfInit(){
@@ -5551,25 +5778,44 @@ function nfInit(){
     if (!h) return;
     nfHandle = h;
     return h.queryPermission({ mode:"readwrite" }).then(function(p){
-      nfState = p === "granted" ? "ok" : "needs";
-      if (nfState === "ok") return nfReadMerge().then(function(res){ if (res && (res.added || res.updated)){ notesSave(); notesCount(); } return nfWrite(); });
+      if (p === "granted") return nfAttach();
+      nfState = "needs";
     });
   }).then(function(){ if (selected) notesRender(); }, function(){});
 }
 function nfEnable(){
-  window.showSaveFilePicker({ suggestedName:"wria14_notes.json", startIn:"documents", types:[{ description:"Notes file", accept:{ "application/json":[".json"] } }] }).then(function(h){
-    nfHandle = h; nfState = "ok";
-    return nfIdb("readwrite", function(st){ return st.put(h, "notesFile"); }).then(function(){ return nfReadMerge(); }).then(function(){
-      notesSave(); return nfWrite();
-    }).then(function(){ notesPersist(); notesRender(); notesCount(); status("Notes now save automatically to " + h.name + ".", 6000); });
+  /* The file is opened, never picked in a save dialog: a save dialog can empty an existing file the moment it is chosen. */
+  window.showOpenFilePicker({ types:[{ description:"Notes file", accept:{ "application/json":[".json"] } }], multiple:false }).then(function(a){
+    var h = a[0];
+    return h.requestPermission({ mode:"readwrite" }).then(function(p){
+      if (p !== "granted"){ status("Permission was not given.", 4000); return; }
+      var prev = nfHandle, prevState = nfState;
+      nfHandle = h; nfState = "ok"; nfSnapDone = false; nfSynced = null;
+      return nfAttach().then(function(ok){
+        if (!ok){
+          nfHandle = prev; nfState = prev ? prevState : "none";
+          notesRender(); return;
+        }
+        return nfIdb("readwrite", function(st){ return st.put(h, "notesFile"); }).then(function(){
+          notesPersist(); notesRender(); notesCount(); status("Notes now save automatically to " + h.name + ".", 6000);
+        });
+      });
+    });
   }, function(){});
+}
+function nfStarter(){
+  downloadText(nfJson(), "application/json", "wria14_notes.json");
+  status("Starter file downloaded. Move it to a folder that is backed up, then choose Use my notes file.", 9000);
 }
 function nfReconnect(){
   if (!nfHandle) return;
   nfHandle.requestPermission({ mode:"readwrite" }).then(function(p){
     if (p !== "granted"){ status("Permission was not given.", 4000); return; }
     nfState = "ok";
-    return nfReadMerge().then(function(){ notesSave(); return nfWrite(); }).then(function(){ notesRender(); notesCount(); status("Reconnected to " + nfHandle.name + ".", 4000); });
+    return nfAttach().then(function(ok){
+      notesRender(); notesCount();
+      if (ok) status("Reconnected to " + nfHandle.name + ".", 4000);
+    });
   });
 }
 function nfStop(){
@@ -5580,9 +5826,12 @@ nfInit();
 $("dBody").addEventListener("click", function(ev){
   if (ev.target.closest("#ntBackup")){ notesBackup(); return; }
   if (ev.target.closest("#ntRestore")){ var f = $("ntFile"); if (f) f.click(); }
-  if (ev.target.closest("#ntAuto")) nfEnable();
+  if (ev.target.closest("#ntStarter")) nfStarter();
+  else if (ev.target.closest("#ntAuto")) nfEnable();
   if (ev.target.closest("#ntReconnect")) nfReconnect();
-  if (ev.target.closest("#ntAutoOff")) nfStop();
+  if (ev.target.closest("#ntAutoOff")){ if (window.confirm("Stop saving to " + (nfHandle ? nfHandle.name : "the file") + "? Your notes stay in this browser and in the file, but changes will no longer be written to it.")) nfStop(); }
+  if (ev.target.closest("#ntEarlier")) nfEarlier();
+  var sn = ev.target.closest("[data-snap]"); if (sn) nfDownloadSnap(sn.dataset.snap);
 });
 $("dBody").addEventListener("change", function(ev){
   var t = ev.target;
@@ -5634,7 +5883,7 @@ function notesShareFile(it){
   one[id] = notes[id] || [];
   downloadText(JSON.stringify({ app:"wria14_notes", version:1, exported:now.toISOString(), notes:one }, null, 1), "application/json",
     "wria14_notes_" + String(id).replace(/[^A-Za-z0-9._-]/g, "_") + "_" + notesFileStamp(now) + ".json");
-  status("Downloaded a file with the notes for barrier " + id + ". The other person opens the app and chooses Manage, then Restore from backup.", 7000);
+  status("Downloaded a file with the notes for barrier " + id + ". The other person opens the app and chooses Manage, then Restore.", 7000);
 }
 $("dBody").addEventListener("click", function(ev){
   if (!selected) return;
